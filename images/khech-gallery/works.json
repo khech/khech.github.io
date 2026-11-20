@@ -423,7 +423,7 @@
     "location": "Tbilisi",
     "price": "500 USD",
     "sold": false,
-    "series": "Abstract Tbilisi",
+    "series": "Abstract Decompression",
     "subseries": null,
     "dimensionsCm": [
       50,
@@ -451,7 +451,7 @@
     "location": "Tbilisi",
     "price": "500 USD",
     "sold": false,
-    "series": "Abstract Tbilisi",
+    "series": "Abstract Decompression",
     "subseries": null,
     "dimensionsCm": [
       50,
@@ -472,14 +472,14 @@
       },
       {
         "id": "ABS-TBS-23-02__IMG-177__angle",
-        "width": 571,
+        "width": 556,
         "height": 1800,
         "preview": "/images/khech-gallery/ABS-TBS-23-02__IMG-177__angle--preview.webp",
         "image": "/images/khech-gallery/ABS-TBS-23-02__IMG-177__angle.webp"
       },
       {
         "id": "ABS-TBS-23-02__IMG-178__angle",
-        "width": 656,
+        "width": 556,
         "height": 1800,
         "preview": "/images/khech-gallery/ABS-TBS-23-02__IMG-178__angle--preview.webp",
         "image": "/images/khech-gallery/ABS-TBS-23-02__IMG-178__angle.webp"
@@ -493,7 +493,7 @@
     "location": "Tbilisi",
     "price": "500 USD",
     "sold": false,
-    "series": "Abstract Tbilisi",
+    "series": "Abstract Decompression",
     "subseries": null,
     "dimensionsCm": [
       50,
@@ -514,14 +514,14 @@
       },
       {
         "id": "ABS-TBS-23-03__IMG-180__angle",
-        "width": 670,
+        "width": 556,
         "height": 1800,
         "preview": "/images/khech-gallery/ABS-TBS-23-03__IMG-180__angle--preview.webp",
         "image": "/images/khech-gallery/ABS-TBS-23-03__IMG-180__angle.webp"
       },
       {
         "id": "ABS-TBS-23-03__IMG-181__angle",
-        "width": 867,
+        "width": 556,
         "height": 1800,
         "preview": "/images/khech-gallery/ABS-TBS-23-03__IMG-181__angle--preview.webp",
         "image": "/images/khech-gallery/ABS-TBS-23-03__IMG-181__angle.webp"
@@ -535,7 +535,7 @@
     "location": "Tbilisi",
     "price": "500 USD",
     "sold": false,
-    "series": "Abstract Tbilisi",
+    "series": "Abstract Decompression",
     "subseries": null,
     "dimensionsCm": [
       50,
@@ -556,14 +556,14 @@
       },
       {
         "id": "ABS-TBS-23-04__IMG-183__angle",
-        "width": 668,
+        "width": 556,
         "height": 1800,
         "preview": "/images/khech-gallery/ABS-TBS-23-04__IMG-183__angle--preview.webp",
         "image": "/images/khech-gallery/ABS-TBS-23-04__IMG-183__angle.webp"
       },
       {
         "id": "ABS-TBS-23-04__IMG-184__angle",
-        "width": 693,
+        "width": 556,
         "height": 1800,
         "preview": "/images/khech-gallery/ABS-TBS-23-04__IMG-184__angle--preview.webp",
         "image": "/images/khech-gallery/ABS-TBS-23-04__IMG-184__angle.webp"
@@ -572,12 +572,12 @@
   },
   {
     "id": "ABS-TBS-23-05",
-    "title": "Black and Red",
+    "title": "Fear and Pain",
     "year": "2023",
     "location": "Tbilisi",
     "price": "500 USD",
     "sold": false,
-    "series": "Abstract Tbilisi",
+    "series": "Abstract Decompression",
     "subseries": null,
     "dimensionsCm": [
       50,
@@ -598,14 +598,14 @@
       },
       {
         "id": "ABS-TBS-23-05__IMG-174__angle",
-        "width": 676,
+        "width": 556,
         "height": 1800,
         "preview": "/images/khech-gallery/ABS-TBS-23-05__IMG-174__angle--preview.webp",
         "image": "/images/khech-gallery/ABS-TBS-23-05__IMG-174__angle.webp"
       },
       {
         "id": "ABS-TBS-23-05__IMG-175__angle",
-        "width": 672,
+        "width": 556,
         "height": 1800,
         "preview": "/images/khech-gallery/ABS-TBS-23-05__IMG-175__angle--preview.webp",
         "image": "/images/khech-gallery/ABS-TBS-23-05__IMG-175__angle.webp"
@@ -640,14 +640,14 @@
       },
       {
         "id": "STR-TBS-24-01__IMG-229__angle",
-        "width": 486,
+        "width": 556,
         "height": 1800,
         "preview": "/images/khech-gallery/STR-TBS-24-01__IMG-229__angle--preview.webp",
         "image": "/images/khech-gallery/STR-TBS-24-01__IMG-229__angle.webp"
       },
       {
         "id": "STR-TBS-24-01__IMG-230__angle",
-        "width": 525,
+        "width": 556,
         "height": 1800,
         "preview": "/images/khech-gallery/STR-TBS-24-01__IMG-230__angle--preview.webp",
         "image": "/images/khech-gallery/STR-TBS-24-01__IMG-230__angle.webp"
@@ -682,14 +682,14 @@
       },
       {
         "id": "STR-TBS-24-02__IMG-231__angle",
-        "width": 512,
+        "width": 556,
         "height": 1800,
         "preview": "/images/khech-gallery/STR-TBS-24-02__IMG-231__angle--preview.webp",
         "image": "/images/khech-gallery/STR-TBS-24-02__IMG-231__angle.webp"
       },
       {
         "id": "STR-TBS-24-02__IMG-232__angle",
-        "width": 511,
+        "width": 556,
         "height": 1800,
         "preview": "/images/khech-gallery/STR-TBS-24-02__IMG-232__angle--preview.webp",
         "image": "/images/khech-gallery/STR-TBS-24-02__IMG-232__angle.webp"
@@ -724,14 +724,14 @@
       },
       {
         "id": "STR-TBS-24-03__IMG-227__angle",
-        "width": 426,
+        "width": 556,
         "height": 1800,
         "preview": "/images/khech-gallery/STR-TBS-24-03__IMG-227__angle--preview.webp",
         "image": "/images/khech-gallery/STR-TBS-24-03__IMG-227__angle.webp"
       },
       {
         "id": "STR-TBS-24-03__IMG-228__angle",
-        "width": 520,
+        "width": 556,
         "height": 1800,
         "preview": "/images/khech-gallery/STR-TBS-24-03__IMG-228__angle--preview.webp",
         "image": "/images/khech-gallery/STR-TBS-24-03__IMG-228__angle.webp"
@@ -766,14 +766,14 @@
       },
       {
         "id": "STR-TBS-24-04__IMG-233__angle",
-        "width": 470,
+        "width": 556,
         "height": 1800,
         "preview": "/images/khech-gallery/STR-TBS-24-04__IMG-233__angle--preview.webp",
         "image": "/images/khech-gallery/STR-TBS-24-04__IMG-233__angle.webp"
       },
       {
         "id": "STR-TBS-24-04__IMG-234__angle",
-        "width": 542,
+        "width": 556,
         "height": 1800,
         "preview": "/images/khech-gallery/STR-TBS-24-04__IMG-234__angle--preview.webp",
         "image": "/images/khech-gallery/STR-TBS-24-04__IMG-234__angle.webp"
@@ -808,14 +808,14 @@
       },
       {
         "id": "STR-TBS-24-05__IMG-225__angle",
-        "width": 409,
+        "width": 556,
         "height": 1800,
         "preview": "/images/khech-gallery/STR-TBS-24-05__IMG-225__angle--preview.webp",
         "image": "/images/khech-gallery/STR-TBS-24-05__IMG-225__angle.webp"
       },
       {
         "id": "STR-TBS-24-05__IMG-226__angle",
-        "width": 508,
+        "width": 556,
         "height": 1800,
         "preview": "/images/khech-gallery/STR-TBS-24-05__IMG-226__angle--preview.webp",
         "image": "/images/khech-gallery/STR-TBS-24-05__IMG-226__angle.webp"
@@ -851,14 +851,14 @@
       },
       {
         "id": "STR-IST-25-YS__IMG-215__angle",
-        "width": 668,
+        "width": 549,
         "height": 1800,
         "preview": "/images/khech-gallery/STR-IST-25-YS__IMG-215__angle--preview.webp",
         "image": "/images/khech-gallery/STR-IST-25-YS__IMG-215__angle.webp"
       },
       {
         "id": "STR-IST-25-YS__IMG-216__angle",
-        "width": 610,
+        "width": 549,
         "height": 1800,
         "preview": "/images/khech-gallery/STR-IST-25-YS__IMG-216__angle--preview.webp",
         "image": "/images/khech-gallery/STR-IST-25-YS__IMG-216__angle.webp"
@@ -894,14 +894,14 @@
       },
       {
         "id": "STR-IST-25-BB__IMG-221__angle",
-        "width": 374,
+        "width": 483,
         "height": 1800,
         "preview": "/images/khech-gallery/STR-IST-25-BB__IMG-221__angle--preview.webp",
         "image": "/images/khech-gallery/STR-IST-25-BB__IMG-221__angle.webp"
       },
       {
         "id": "STR-IST-25-BB__IMG-222__angle",
-        "width": 366,
+        "width": 483,
         "height": 1800,
         "preview": "/images/khech-gallery/STR-IST-25-BB__IMG-222__angle--preview.webp",
         "image": "/images/khech-gallery/STR-IST-25-BB__IMG-222__angle.webp"
@@ -937,14 +937,14 @@
       },
       {
         "id": "STR-IST-25-BS__IMG-217__angle",
-        "width": 599,
+        "width": 549,
         "height": 1800,
         "preview": "/images/khech-gallery/STR-IST-25-BS__IMG-217__angle--preview.webp",
         "image": "/images/khech-gallery/STR-IST-25-BS__IMG-217__angle.webp"
       },
       {
         "id": "STR-IST-25-BS__IMG-218__angle",
-        "width": 780,
+        "width": 549,
         "height": 1800,
         "preview": "/images/khech-gallery/STR-IST-25-BS__IMG-218__angle--preview.webp",
         "image": "/images/khech-gallery/STR-IST-25-BS__IMG-218__angle.webp"
@@ -980,14 +980,14 @@
       },
       {
         "id": "STR-IST-25-RB__IMG-223__angle",
-        "width": 469,
+        "width": 483,
         "height": 1800,
         "preview": "/images/khech-gallery/STR-IST-25-RB__IMG-223__angle--preview.webp",
         "image": "/images/khech-gallery/STR-IST-25-RB__IMG-223__angle.webp"
       },
       {
         "id": "STR-IST-25-RB__IMG-224__angle",
-        "width": 378,
+        "width": 483,
         "height": 1800,
         "preview": "/images/khech-gallery/STR-IST-25-RB__IMG-224__angle--preview.webp",
         "image": "/images/khech-gallery/STR-IST-25-RB__IMG-224__angle.webp"
@@ -1023,14 +1023,14 @@
       },
       {
         "id": "STR-IST-25-RS__IMG-219__angle",
-        "width": 579,
+        "width": 549,
         "height": 1800,
         "preview": "/images/khech-gallery/STR-IST-25-RS__IMG-219__angle--preview.webp",
         "image": "/images/khech-gallery/STR-IST-25-RS__IMG-219__angle.webp"
       },
       {
         "id": "STR-IST-25-RS__IMG-220__angle",
-        "width": 671,
+        "width": 549,
         "height": 1800,
         "preview": "/images/khech-gallery/STR-IST-25-RS__IMG-220__angle--preview.webp",
         "image": "/images/khech-gallery/STR-IST-25-RS__IMG-220__angle.webp"
@@ -1065,14 +1065,14 @@
       },
       {
         "id": "STR-TBS-26-TEETH-01__IMG-199__angle",
-        "width": 399,
+        "width": 549,
         "height": 1800,
         "preview": "/images/khech-gallery/STR-TBS-26-TEETH-01__IMG-199__angle--preview.webp",
         "image": "/images/khech-gallery/STR-TBS-26-TEETH-01__IMG-199__angle.webp"
       },
       {
         "id": "STR-TBS-26-TEETH-01__IMG-200__angle",
-        "width": 400,
+        "width": 549,
         "height": 1800,
         "preview": "/images/khech-gallery/STR-TBS-26-TEETH-01__IMG-200__angle--preview.webp",
         "image": "/images/khech-gallery/STR-TBS-26-TEETH-01__IMG-200__angle.webp"
@@ -1107,14 +1107,14 @@
       },
       {
         "id": "STR-TBS-26-TEETH-02__IMG-196__angle",
-        "width": 396,
+        "width": 549,
         "height": 1800,
         "preview": "/images/khech-gallery/STR-TBS-26-TEETH-02__IMG-196__angle--preview.webp",
         "image": "/images/khech-gallery/STR-TBS-26-TEETH-02__IMG-196__angle.webp"
       },
       {
         "id": "STR-TBS-26-TEETH-02__IMG-197__angle",
-        "width": 391,
+        "width": 549,
         "height": 1800,
         "preview": "/images/khech-gallery/STR-TBS-26-TEETH-02__IMG-197__angle--preview.webp",
         "image": "/images/khech-gallery/STR-TBS-26-TEETH-02__IMG-197__angle.webp"
@@ -1401,14 +1401,14 @@
       },
       {
         "id": "STR-LMS-26-01__IMG-186__angle",
-        "width": 412,
+        "width": 549,
         "height": 1800,
         "preview": "/images/khech-gallery/STR-LMS-26-01__IMG-186__angle--preview.webp",
         "image": "/images/khech-gallery/STR-LMS-26-01__IMG-186__angle.webp"
       },
       {
         "id": "STR-LMS-26-01__IMG-187__angle",
-        "width": 404,
+        "width": 549,
         "height": 1800,
         "preview": "/images/khech-gallery/STR-LMS-26-01__IMG-187__angle--preview.webp",
         "image": "/images/khech-gallery/STR-LMS-26-01__IMG-187__angle.webp"
@@ -1443,14 +1443,14 @@
       },
       {
         "id": "STR-LMS-26-02__IMG-193__angle",
-        "width": 408,
+        "width": 549,
         "height": 1800,
         "preview": "/images/khech-gallery/STR-LMS-26-02__IMG-193__angle--preview.webp",
         "image": "/images/khech-gallery/STR-LMS-26-02__IMG-193__angle.webp"
       },
       {
         "id": "STR-LMS-26-02__IMG-194__angle",
-        "width": 397,
+        "width": 549,
         "height": 1800,
         "preview": "/images/khech-gallery/STR-LMS-26-02__IMG-194__angle--preview.webp",
         "image": "/images/khech-gallery/STR-LMS-26-02__IMG-194__angle.webp"
@@ -1485,14 +1485,14 @@
       },
       {
         "id": "STR-TBS-26-EYES__IMG-235__angle",
-        "width": 454,
+        "width": 483,
         "height": 1800,
         "preview": "/images/khech-gallery/STR-TBS-26-EYES__IMG-235__angle--preview.webp",
         "image": "/images/khech-gallery/STR-TBS-26-EYES__IMG-235__angle.webp"
       },
       {
         "id": "STR-TBS-26-EYES__IMG-236__angle",
-        "width": 461,
+        "width": 483,
         "height": 1800,
         "preview": "/images/khech-gallery/STR-TBS-26-EYES__IMG-236__angle--preview.webp",
         "image": "/images/khech-gallery/STR-TBS-26-EYES__IMG-236__angle.webp"
@@ -1527,14 +1527,14 @@
       },
       {
         "id": "STR-TBS-26-GG__IMG-237__angle",
-        "width": 401,
+        "width": 483,
         "height": 1800,
         "preview": "/images/khech-gallery/STR-TBS-26-GG__IMG-237__angle--preview.webp",
         "image": "/images/khech-gallery/STR-TBS-26-GG__IMG-237__angle.webp"
       },
       {
         "id": "STR-TBS-26-GG__IMG-238__angle",
-        "width": 451,
+        "width": 483,
         "height": 1800,
         "preview": "/images/khech-gallery/STR-TBS-26-GG__IMG-238__angle--preview.webp",
         "image": "/images/khech-gallery/STR-TBS-26-GG__IMG-238__angle.webp"
