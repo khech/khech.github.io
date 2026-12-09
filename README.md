@@ -4,7 +4,9 @@ Architecture, digital projects, design and paintings by Arseniy Khechinashvili.
 
 - https://khech.com/ — проекты (Studio); галерея — плашка «Khech. art»
 - https://khech.com/studio/ — старый адрес, переадресует на главную
-- https://khech.com/gallery/ — галерея
+- https://khech.com/gallery/ — галерея (3D-лента)
+- https://khech.com/gallery-classic/ — прежняя плоская галерея, скрыта от поисковиков
+- https://khech.com/gallery-spatial/ — адрес прототипа 3D, переадресует на `/gallery/`
 
 ## Структура
 
@@ -12,8 +14,9 @@ Architecture, digital projects, design and paintings by Arseniy Khechinashvili.
 - `studio/index.html` — переход со старого адреса на `/`.
 - `styles/landing.css` — стили прежней главной Studio/Gallery, сейчас не используются.
 - `projects/` — страницы проектов с сохранёнными прежними адресами.
-- `gallery/index.html` — галерея.
-- `scripts/khech-gallery.js`, `styles/khech-gallery.css` — взаимодействия и оформление галереи.
+- `gallery/` — галерея: `index.html`, `gallery3d.js`, `gallery3d.css`, `works3d.json` (торцы и глубина работ), `img/` (текстуры торцов).
+- `gallery-classic/index.html` — прежняя плоская галерея.
+- `scripts/khech-gallery.js` — взаимодействия плоской галереи; `styles/khech-gallery.css` — общее оформление обеих галерей (меню, подписи, просмотр).
 - `images/khech-gallery/works.json` и изображения рядом (JPEG; вырезанные ракурсы с прозрачным фоном — WebP) — публичные данные и изображения работ.
 - `contacts.html`, `archive.html` — существующие страницы.
 - `CNAME` — домен `khech.com`.
@@ -36,7 +39,7 @@ python -m http.server 4175 --bind 127.0.0.1
 
 ## Данные Gallery
 
-Галерея читает готовый каталог `images/khech-gallery/works.json` и изображения рядом с ним. Python не выполняется на сайте.
+Галерея читает готовый каталог `images/khech-gallery/works.json` и изображения рядом с ним; 3D-галерея дополнительно читает `gallery/works3d.json` и текстуры торцов из `gallery/img/`. Python не выполняется на сайте.
 
 Экспорт из базы художника, проверки и инструменты предпросмотра хранятся в самой базе, вне репозитория (описание — там же). Запускаются из папки сайта. Они не входят в Git и не нужны посетителям сайта. После обновления картин в репозиторий попадают готовые данные и веб-изображения.
 

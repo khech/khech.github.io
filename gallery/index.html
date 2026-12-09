@@ -5,12 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <script>
-    // Resolve the initial canvas before styles paint; white is the fallback.
-    try {
-      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        document.documentElement.dataset.theme = 'dark';
-      }
-    } catch { /* Keep the light HTML default when the system hint is unavailable. */ }
+    try { if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark'; } catch {}
   </script>
   <title>'Khech. Gallery</title>
   <meta name="description" content="Paintings by Arseniy Khechinashvili. Explore works, details and available paintings.">
@@ -25,17 +20,18 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&amp;subset=cyrillic&amp;display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&amp;display=swap">
-  <link rel="stylesheet" href="/styles/khech-gallery.css?v=a2e035f8e078">
-  <script type="module" src="/scripts/khech-gallery.js?v=9f2b7f669cd2"></script>
+  <!-- Menu, caption, brand, theme dot and edge fade come from the live gallery's own stylesheet. -->
+  <link rel="stylesheet" href="/styles/khech-gallery.css">
+  <link rel="stylesheet" href="gallery3d.css">
+  <script src="gallery3d.js" defer></script>
 </head>
 <body>
-  <main id="gallery" class="gallery" aria-label="Gallery of paintings. Scroll the ribbon; select a painting to open it." tabindex="0">
-    <div id="ribbon" class="ribbon"></div>
-    <div id="ribbon-caption" aria-hidden="true" hidden>
-      <span id="ribbon-title"></span>
-      <span id="ribbon-year"></span>
-    </div>
-  </main>
+  <div id="stage" aria-hidden="true"></div>
+  <main id="gallery" class="gallery" tabindex="0" aria-label="Gallery of paintings. Scroll the ribbon."><div id="runway" class="ribbon"></div></main>
+  <div id="ribbon-caption" aria-hidden="true" hidden>
+    <span id="ribbon-title"></span>
+    <span id="ribbon-year"></span>
+  </div>
   <div class="ribbon-edges" aria-hidden="true"></div>
   <a id="gallery-brand" href="/" aria-label="Khech — home">
     <img class="brand-logo-black" src="/images/markup/Khech%20Logo%20Black.png?v=539ccf1ca262" width="1656" height="816" alt="" decoding="async">

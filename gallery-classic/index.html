@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex">
+  <script>
+    // Resolve the initial canvas before styles paint; white is the fallback.
+    try {
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    } catch { /* Keep the light HTML default when the system hint is unavailable. */ }
+  </script>
+  <title>'Khech. Gallery Classic</title>
+  <meta name="description" content="Paintings by Arseniy Khechinashvili. Explore works, details and available paintings.">
+  <link rel="canonical" href="https://khech.com/gallery/">
+  <link rel="icon" href="/images/markup/favicon.ico?v=74de8a87c6b0">
+  <meta property="og:title" content="Khech-Gallery">
+  <meta property="og:description" content="Paintings by Arseniy Khechinashvili.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://khech.com/images/preview/khech-art.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&amp;subset=cyrillic&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="/styles/khech-gallery.css?v=a2e035f8e078">
+  <script type="module" src="/scripts/khech-gallery.js?v=9f2b7f669cd2"></script>
+</head>
+<body>
+  <main id="gallery" class="gallery" aria-label="Gallery of paintings. Scroll the ribbon; select a painting to open it." tabindex="0">
+    <div id="ribbon" class="ribbon"></div>
+    <div id="ribbon-caption" aria-hidden="true" hidden>
+      <span id="ribbon-title"></span>
+      <span id="ribbon-year"></span>
+    </div>
+  </main>
+  <div class="ribbon-edges" aria-hidden="true"></div>
+  <a id="gallery-brand" href="/" aria-label="Khech — home">
+    <img class="brand-logo-black" src="/images/markup/Khech%20Logo%20Black.png?v=539ccf1ca262" width="1656" height="816" alt="" decoding="async">
+    <img class="brand-logo-white" src="/images/markup/Khech%20Logo%20White.png?v=ec21a221e858" width="1656" height="816" alt="" decoding="async">
+  </a>
+  <button id="theme-toggle" type="button" aria-label="Switch to dark background" aria-pressed="false"></button>
+  <nav id="art-menu" aria-label="Gallery menu">
+    <div class="menu-group">
+      <button id="menu-filters" type="button" aria-expanded="false" aria-controls="filter-options">Filters</button>
+      <div id="filter-options" class="menu-options" hidden>
+        <div class="size-options" role="group" aria-label="Availability and size">
+          <button type="button" data-filter="available" aria-pressed="false">available</button>
+          <button type="button" data-filter="L" aria-pressed="true">large</button>
+          <button type="button" data-filter="M" aria-pressed="true">medium</button>
+          <button type="button" data-filter="S" aria-pressed="true">small</button>
+        </div>
+        <div class="series-options" role="group" aria-label="Series">
+          <button type="button" data-series="all" aria-pressed="true">all series</button>
+          <button type="button" data-series="Streets" aria-pressed="false">Streets</button>
+          <button type="button" data-series="Abstract Beginning" aria-pressed="false">Abstract Beginning</button>
+          <button type="button" data-series="Abstract Decompression" aria-pressed="false">Abstract Decompression</button>
+        </div>
+      </div>
+    </div>
+    <div class="menu-group">
+      <button id="menu-about" type="button" aria-haspopup="dialog" aria-controls="about">About</button>
+    </div>
+    <div class="menu-group">
+      <button id="menu-contacts" type="button" aria-expanded="false" aria-controls="contact-options">Contacts</button>
+      <div id="contact-options" class="menu-options" hidden>
+        <button id="contact-email" type="button" aria-label="Copy email arsekh@gmail.com">arsekh@gmail.com</button>
+        <a id="contact-telegram" href="https://t.me/khech" target="_blank" rel="noopener noreferrer">telegram</a>
+        <a id="contact-instagram" href="https://www.instagram.com/khech_art/" target="_blank" rel="noopener noreferrer">instagram</a>
+        <span id="menu-status" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+  </nav>
+  <dialog id="about" class="veil-dialog" aria-label="About Arseniy Khechinashvili" lang="en">
+    <div class="about-text">
+      <p>Hi, I’m Arseniy Khechinashvili, a multidisciplinary artist and <a href="/" target="_blank" rel="noopener noreferrer">architect</a>.</p>
+      <p>My work explores abstract forms, street art, and visual chronicles of urban life.</p>
+      <p>Originally from Moscow, I’m now based in Tbilisi.</p>
+      <p>All available works in this gallery are for sale.</p>
+    </div>
+  </dialog>
+  <dialog id="buy" class="veil-dialog" aria-label="Buy a painting" lang="en">
+    <div class="about-text">
+      <p>To buy <span id="buy-title">this painting</span>, get in touch with me through any of these contacts:</p>
+      <p class="contact-list">
+        <a id="buy-email" href="mailto:arsekh@gmail.com">arsekh@gmail.com</a>
+        <a href="https://t.me/khech" target="_blank" rel="noopener noreferrer">telegram</a>
+        <a href="https://www.instagram.com/khech_art/" target="_blank" rel="noopener noreferrer">instagram</a>
+      </p>
+    </div>
+  </dialog>
+  <dialog id="viewer" aria-label="Painting viewer">
+    <img id="viewer-image" alt="" draggable="false">
+    <section id="viewer-info" aria-label="About this painting">
+      <h2 id="viewer-title"></h2>
+      <p id="viewer-series"></p>
+      <div id="viewer-meta"></div>
+    </section>
+    <nav id="viewer-views" aria-label="Views of this painting" hidden></nav>
+  </dialog>
+  <p id="gallery-error" role="alert" hidden>Could not load the paintings. Please reload the page.</p>
+</body>
+</html>

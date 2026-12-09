@@ -1,4 +1,4 @@
-/* Gallery 3D: the gallery ribbon with every work as a 3D box (photo face + real edges). Not published.
+/* Gallery 3D (khech.com/gallery/): the gallery ribbon with every work as a 3D box (photo face + real edges).
    Loaded after /styles/khech-gallery.css: menu, caption, brand, theme dot and edge fade come from there 1:1;
    this file only adds the 3D stage and the few overrides it needs. */
 :root { --edge-dark: #161616; }
