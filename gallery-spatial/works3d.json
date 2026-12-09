@@ -1,5 +1,347 @@
 [
  {
+  "id": "ABS-MOW-18-01",
+  "title": "Insight",
+  "year": "2018",
+  "cm": [
+   50,
+   70
+  ],
+  "depthCm": 1.948,
+  "size": "M",
+  "front": "/images/khech-gallery/ABS-MOW-18-01__IMG-061__framed.jpg",
+  "frontPreview": "/images/khech-gallery/ABS-MOW-18-01__IMG-061__framed--preview.jpg",
+  "aspect": 0.8094,
+  "edges": {
+   "L": {
+    "file": "img/ABS-MOW-18-01_edgeL.jpg",
+    "generated": true
+   },
+   "R": {
+    "file": "img/ABS-MOW-18-01_edgeR.jpg",
+    "generated": true
+   }
+  }
+ },
+ {
+  "id": "ABS-MOW-18-16",
+  "title": "Tiny Draft",
+  "year": "2018",
+  "cm": [
+   53.2,
+   70.0
+  ],
+  "depthCm": 1.538,
+  "size": "M",
+  "front": "/images/khech-gallery/ABS-BGN__IMG-068__montage.jpg",
+  "frontPreview": "/images/khech-gallery/ABS-BGN__IMG-068__montage--preview.jpg",
+  "aspect": 0.7606,
+  "edges": {
+   "L": {
+    "file": "img/ABS-MOW-18-16_edgeL.jpg",
+    "generated": true
+   },
+   "R": {
+    "file": "img/ABS-MOW-18-16_edgeR.jpg",
+    "generated": true
+   }
+  }
+ },
+ {
+  "id": "ABS-MOW-18-08",
+  "title": "Swarm",
+  "year": "2018",
+  "cm": [
+   50,
+   70
+  ],
+  "depthCm": 1.948,
+  "size": "M",
+  "front": "/images/khech-gallery/ABS-MOW-18-08__IMG-062__front.jpg",
+  "frontPreview": "/images/khech-gallery/ABS-MOW-18-08__IMG-062__front--preview.jpg",
+  "aspect": 1.3997,
+  "edges": {
+   "L": {
+    "file": "img/ABS-MOW-18-08_edgeL.jpg",
+    "generated": true
+   },
+   "R": {
+    "file": "img/ABS-MOW-18-08_edgeR.jpg",
+    "generated": true
+   }
+  }
+ },
+ {
+  "id": "ABS-MOW-18-10",
+  "title": "Mist",
+  "year": "2018",
+  "cm": [
+   50,
+   70
+  ],
+  "depthCm": 1.948,
+  "size": "M",
+  "front": "/images/khech-gallery/ABS-MOW-18-10__IMG-063__front.jpg",
+  "frontPreview": "/images/khech-gallery/ABS-MOW-18-10__IMG-063__front--preview.jpg",
+  "aspect": 0.7139,
+  "edges": {
+   "L": {
+    "file": "img/ABS-MOW-18-10_edgeL.jpg",
+    "generated": true
+   },
+   "R": {
+    "file": "img/ABS-MOW-18-10_edgeR.jpg",
+    "generated": true
+   }
+  }
+ },
+ {
+  "id": "ABS-MOW-18-11",
+  "title": "Throne",
+  "year": "2018",
+  "cm": [
+   50,
+   70
+  ],
+  "depthCm": 1.948,
+  "size": "M",
+  "front": "/images/khech-gallery/ABS-MOW-18-11__IMG-065__front.jpg",
+  "frontPreview": "/images/khech-gallery/ABS-MOW-18-11__IMG-065__front--preview.jpg",
+  "aspect": 0.7156,
+  "edges": {
+   "L": {
+    "file": "img/ABS-MOW-18-11_edgeL.jpg",
+    "generated": true
+   },
+   "R": {
+    "file": "img/ABS-MOW-18-11_edgeR.jpg",
+    "generated": true
+   }
+  }
+ },
+ {
+  "id": "ABS-MOW-18-12",
+  "title": "Abstract «S»",
+  "year": "2018",
+  "cm": [
+   50,
+   70
+  ],
+  "depthCm": 1.948,
+  "size": "M",
+  "front": "/images/khech-gallery/ABS-MOW-18-12__IMG-051__front.jpg",
+  "frontPreview": "/images/khech-gallery/ABS-MOW-18-12__IMG-051__front--preview.jpg",
+  "aspect": 0.7,
+  "edges": {
+   "L": {
+    "file": "img/ABS-MOW-18-12_edgeL.jpg",
+    "generated": true
+   },
+   "R": {
+    "file": "img/ABS-MOW-18-12_edgeR.jpg",
+    "generated": true
+   }
+  }
+ },
+ {
+  "id": "ABS-MOW-18-13",
+  "title": "Gloom",
+  "year": "2018",
+  "cm": [
+   50,
+   70
+  ],
+  "depthCm": 1.948,
+  "size": "M",
+  "front": "/images/khech-gallery/ABS-MOW-18-13__IMG-064__front.jpg",
+  "frontPreview": "/images/khech-gallery/ABS-MOW-18-13__IMG-064__front--preview.jpg",
+  "aspect": 0.6939,
+  "edges": {
+   "L": {
+    "file": "img/ABS-MOW-18-13_edgeL.jpg",
+    "generated": true
+   },
+   "R": {
+    "file": "img/ABS-MOW-18-13_edgeR.jpg",
+    "generated": true
+   }
+  }
+ },
+ {
+  "id": "ABS-MOW-18-15",
+  "title": "Black and Yellow",
+  "year": "2018",
+  "cm": [
+   50,
+   70
+  ],
+  "depthCm": 1.948,
+  "size": "M",
+  "front": "/images/khech-gallery/ABS-MOW-18-15__IMG-055__front.jpg",
+  "frontPreview": "/images/khech-gallery/ABS-MOW-18-15__IMG-055__front--preview.jpg",
+  "aspect": 0.7089,
+  "edges": {
+   "L": {
+    "file": "img/ABS-MOW-18-15_edgeL.jpg",
+    "generated": true
+   },
+   "R": {
+    "file": "img/ABS-MOW-18-15_edgeR.jpg",
+    "generated": true
+   }
+  }
+ },
+ {
+  "id": "ABS-MOW-19-01",
+  "title": "Gold 1",
+  "year": "2019",
+  "cm": [
+   50,
+   70
+  ],
+  "depthCm": 1.948,
+  "size": "M",
+  "front": "/images/khech-gallery/ABS-MOW-19-01__IMG-158__front.jpg",
+  "frontPreview": "/images/khech-gallery/ABS-MOW-19-01__IMG-158__front--preview.jpg",
+  "aspect": 0.7122,
+  "edges": {
+   "L": {
+    "file": "img/ABS-MOW-19-01_edgeL.jpg",
+    "generated": true
+   },
+   "R": {
+    "file": "img/ABS-MOW-19-01_edgeR.jpg",
+    "generated": true
+   }
+  }
+ },
+ {
+  "id": "ABS-MOW-19-02",
+  "title": "Gold Diman",
+  "year": "2019",
+  "cm": [
+   50,
+   70
+  ],
+  "depthCm": 1.948,
+  "size": "M",
+  "front": "/images/khech-gallery/ABS-MOW-19-02__IMG-049__front.jpg",
+  "frontPreview": "/images/khech-gallery/ABS-MOW-19-02__IMG-049__front--preview.jpg",
+  "aspect": 0.6922,
+  "edges": {
+   "L": {
+    "file": "img/ABS-MOW-19-02_edgeL.jpg",
+    "generated": true
+   },
+   "R": {
+    "file": "img/ABS-MOW-19-02_edgeR.jpg",
+    "generated": true
+   }
+  }
+ },
+ {
+  "id": "ABS-MOW-20-05",
+  "title": "Black and Grey",
+  "year": "2020",
+  "cm": [
+   50,
+   70
+  ],
+  "depthCm": 1.948,
+  "size": "M",
+  "front": "/images/khech-gallery/ABS-MOW-20-05__IMG-053__front.jpg",
+  "frontPreview": "/images/khech-gallery/ABS-MOW-20-05__IMG-053__front--preview.jpg",
+  "aspect": 0.7061,
+  "edges": {
+   "L": {
+    "file": "img/ABS-MOW-20-05_edgeL.jpg",
+    "generated": true
+   },
+   "R": {
+    "file": "img/ABS-MOW-20-05_edgeR.jpg",
+    "generated": true
+   }
+  }
+ },
+ {
+  "id": "ABS-MOW-21-01",
+  "title": "Pink and Yellow",
+  "year": "2020",
+  "cm": [
+   70,
+   100
+  ],
+  "depthCm": 1.522,
+  "size": "L",
+  "front": "/images/khech-gallery/ABS-MOW-21-01__IMG-058__front.jpg",
+  "frontPreview": "/images/khech-gallery/ABS-MOW-21-01__IMG-058__front--preview.jpg",
+  "aspect": 0.6956,
+  "edges": {
+   "L": {
+    "file": "img/ABS-MOW-21-01_edgeL.jpg",
+    "generated": true
+   },
+   "R": {
+    "file": "img/ABS-MOW-21-01_edgeR.jpg",
+    "generated": true
+   }
+  }
+ },
+ {
+  "id": "ABS-MOW-20-06",
+  "title": "Yellow and Violet",
+  "year": "2021",
+  "cm": [
+   70,
+   100
+  ],
+  "depthCm": 1.522,
+  "size": "L",
+  "front": "/images/khech-gallery/ABS-MOW-20-06__IMG-067__front.jpg",
+  "frontPreview": "/images/khech-gallery/ABS-MOW-20-06__IMG-067__front--preview.jpg",
+  "aspect": 0.6822,
+  "edges": {
+   "L": {
+    "file": "img/ABS-MOW-20-06_edgeL.jpg",
+    "generated": true
+   },
+   "R": {
+    "file": "img/ABS-MOW-20-06_edgeR.jpg",
+    "generated": true
+   }
+  }
+ },
+ {
+  "id": "ABS-TBS-23-01",
+  "title": "Black and White 1",
+  "year": "2023",
+  "cm": [
+   50,
+   70
+  ],
+  "depthCm": 1.948,
+  "size": "M",
+  "front": "/images/khech-gallery/ABS-TBS-23-01__IMG-069__front.jpg",
+  "frontPreview": "/images/khech-gallery/ABS-TBS-23-01__IMG-069__front--preview.jpg",
+  "aspect": 0.7028,
+  "edges": {
+   "L": {
+    "file": "img/ABS-TBS-23-01_edgeL.jpg",
+    "generated": true
+   },
+   "R": {
+    "file": "img/ABS-TBS-23-01_edgeR.jpg",
+    "generated": true
+   }
+  }
+ },
+ {
+  "frontCrop": [
+   0.0099,
+   0.0074,
+   0.0106,
+   0.008
+  ],
   "id": "ABS-TBS-23-02",
   "title": "Black and White 2",
   "year": "2023",
@@ -24,6 +366,12 @@
   }
  },
  {
+  "frontCrop": [
+   0.0144,
+   0.0074,
+   0.0114,
+   0.0074
+  ],
   "id": "ABS-TBS-23-03",
   "title": "Black and Red 3",
   "year": "2023",
@@ -48,6 +396,12 @@
   }
  },
  {
+  "frontCrop": [
+   0.0136,
+   0.008,
+   0.0144,
+   0.0097
+  ],
   "id": "ABS-TBS-23-04",
   "title": "Black and White 3",
   "year": "2023",
@@ -72,6 +426,12 @@
   }
  },
  {
+  "frontCrop": [
+   0.0153,
+   0.0108,
+   0.0168,
+   0.0113
+  ],
   "id": "ABS-TBS-23-05",
   "title": "Fear and Pain",
   "year": "2023",
@@ -336,6 +696,12 @@
   }
  },
  {
+  "frontCrop": [
+   0.0135,
+   0.0097,
+   0.0142,
+   0.0102
+  ],
   "id": "STR-TBS-26-TEETH-01",
   "title": "Limassol Streets Teeth 1",
   "year": "2026",
@@ -360,6 +726,12 @@
   }
  },
  {
+  "frontCrop": [
+   0.0134,
+   0.0097,
+   0.0114,
+   0.0108
+  ],
   "id": "STR-TBS-26-TEETH-02",
   "title": "Limassol Streets Teeth 2",
   "year": "2026",
@@ -384,6 +756,216 @@
   }
  },
  {
+  "frontCrop": [
+   0.0172,
+   0.0176,
+   0.0172,
+   0.0154
+  ],
+  "id": "STR-M-BEG-26-01",
+  "title": "Circus",
+  "year": "2026",
+  "cm": [
+   16,
+   16
+  ],
+  "depthCm": 1.538,
+  "size": "S",
+  "front": "/images/khech-gallery/STR-M-BEG-26-01__IMG-201__front.webp",
+  "frontPreview": "/images/khech-gallery/STR-M-BEG-26-01__IMG-201__front--preview.webp",
+  "aspect": 0.9921,
+  "edges": {
+   "L": {
+    "file": "img/STR-M-BEG-26-01_edgeL.jpg",
+    "generated": true
+   },
+   "R": {
+    "file": "img/STR-M-BEG-26-01_edgeR.jpg",
+    "generated": true
+   }
+  }
+ },
+ {
+  "frontCrop": [
+   0.0155,
+   0.0149,
+   0.0274,
+   0.0183
+  ],
+  "id": "STR-M-BEG-26-02",
+  "title": "Ride",
+  "year": "2026",
+  "cm": [
+   16,
+   16
+  ],
+  "depthCm": 1.538,
+  "size": "S",
+  "front": "/images/khech-gallery/STR-M-BEG-26-02__IMG-203__front.webp",
+  "frontPreview": "/images/khech-gallery/STR-M-BEG-26-02__IMG-203__front--preview.webp",
+  "aspect": 0.9977,
+  "edges": {
+   "L": {
+    "file": "img/STR-M-BEG-26-02_edgeL.jpg",
+    "generated": true
+   },
+   "R": {
+    "file": "img/STR-M-BEG-26-02_edgeR.jpg",
+    "generated": true
+   }
+  }
+ },
+ {
+  "frontCrop": [
+   0.038,
+   0.0161,
+   0.038,
+   0.038
+  ],
+  "id": "STR-M-BEG-26-03",
+  "title": "Birdwatching",
+  "year": "2026",
+  "cm": [
+   16,
+   16
+  ],
+  "depthCm": 1.538,
+  "size": "S",
+  "front": "/images/khech-gallery/STR-M-BEG-26-03__IMG-205__front.webp",
+  "frontPreview": "/images/khech-gallery/STR-M-BEG-26-03__IMG-205__front--preview.webp",
+  "aspect": 1.0046,
+  "edges": {
+   "L": {
+    "file": "img/STR-M-BEG-26-03_edgeL.jpg",
+    "generated": true
+   },
+   "R": {
+    "file": "img/STR-M-BEG-26-03_edgeR.jpg",
+    "generated": true
+   }
+  }
+ },
+ {
+  "frontCrop": [
+   0.038,
+   0.0258,
+   0.0131,
+   0.0136
+  ],
+  "id": "STR-M-TBS-26-01",
+  "title": "Saturday",
+  "year": "2026",
+  "cm": [
+   16,
+   16
+  ],
+  "depthCm": 1.538,
+  "size": "S",
+  "front": "/images/khech-gallery/STR-M-TBS-26-01__IMG-207__front.webp",
+  "frontPreview": "/images/khech-gallery/STR-M-TBS-26-01__IMG-207__front--preview.webp",
+  "aspect": 0.9906,
+  "edges": {
+   "L": {
+    "file": "img/STR-M-TBS-26-01_edgeL.jpg",
+    "generated": true
+   },
+   "R": {
+    "file": "img/STR-M-TBS-26-01_edgeR.jpg",
+    "generated": true
+   }
+  }
+ },
+ {
+  "id": "STR-M-TBS-26-02",
+  "title": "Doom Eternity",
+  "year": "2026",
+  "cm": [
+   16,
+   16
+  ],
+  "depthCm": 1.538,
+  "size": "S",
+  "front": "/images/khech-gallery/STR-M-TBS-26-02__IMG-010__crop.jpg",
+  "frontPreview": "/images/khech-gallery/STR-M-TBS-26-02__IMG-010__crop--preview.jpg",
+  "aspect": 1.0035,
+  "edges": {
+   "L": {
+    "file": "img/STR-M-TBS-26-02_edgeL.jpg",
+    "generated": true
+   },
+   "R": {
+    "file": "img/STR-M-TBS-26-02_edgeR.jpg",
+    "generated": true
+   }
+  }
+ },
+ {
+  "frontCrop": [
+   0.0124,
+   0.0215,
+   0.013,
+   0.0165
+  ],
+  "id": "STR-M-TBS-26-03",
+  "title": "The Kiss",
+  "year": "2026",
+  "cm": [
+   16,
+   16
+  ],
+  "depthCm": 1.538,
+  "size": "S",
+  "front": "/images/khech-gallery/STR-M-TBS-26-03__IMG-211__front.webp",
+  "frontPreview": "/images/khech-gallery/STR-M-TBS-26-03__IMG-211__front--preview.webp",
+  "aspect": 1.0107,
+  "edges": {
+   "L": {
+    "file": "img/STR-M-TBS-26-03_edgeL.jpg",
+    "generated": true
+   },
+   "R": {
+    "file": "img/STR-M-TBS-26-03_edgeR.jpg",
+    "generated": true
+   }
+  }
+ },
+ {
+  "frontCrop": [
+   0.038,
+   0.038,
+   0.0166,
+   0.0186
+  ],
+  "id": "STR-M-TBS-26-04",
+  "title": "Man",
+  "year": "2026",
+  "cm": [
+   16,
+   16
+  ],
+  "depthCm": 1.538,
+  "size": "S",
+  "front": "/images/khech-gallery/STR-M-TBS-26-04__IMG-213__front.webp",
+  "frontPreview": "/images/khech-gallery/STR-M-TBS-26-04__IMG-213__front--preview.webp",
+  "aspect": 0.9817,
+  "edges": {
+   "L": {
+    "file": "img/STR-M-TBS-26-04_edgeL.jpg",
+    "generated": true
+   },
+   "R": {
+    "file": "img/STR-M-TBS-26-04_edgeR.jpg",
+    "generated": true
+   }
+  }
+ },
+ {
+  "frontCrop": [
+   0.0127,
+   0.0097,
+   0.0148,
+   0.013
+  ],
   "id": "STR-LMS-26-01",
   "title": "Limassol Streets 1",
   "year": "2026",
@@ -408,6 +990,12 @@
   }
  },
  {
+  "frontCrop": [
+   0.0114,
+   0.0097,
+   0.0121,
+   0.0113
+  ],
   "id": "STR-LMS-26-02",
   "title": "Limassol Streets 2",
   "year": "2026",
@@ -432,6 +1020,12 @@
   }
  },
  {
+  "frontCrop": [
+   0.0143,
+   0.0091,
+   0.0126,
+   0.0102
+  ],
   "id": "STR-TBS-26-EYES",
   "title": "The Eyes",
   "year": "2026",
@@ -456,6 +1050,12 @@
   }
  },
  {
+  "frontCrop": [
+   0.0141,
+   0.0086,
+   0.0109,
+   0.0091
+  ],
   "id": "STR-TBS-26-GG",
   "title": "Golden Georgia",
   "year": "2026",
