@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex">
+  <script>
+    try { if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark'; } catch {}
+  </script>
+  <title>'Khech. Gallery 3D</title>
+  <link rel="icon" href="/images/markup/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&amp;subset=cyrillic&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700;900&amp;display=swap">
+  <link rel="stylesheet" href="gallery3d.css">
+  <script src="gallery3d.js" defer></script>
+</head>
+<body>
+  <div id="stage" aria-hidden="true"></div>
+  <main id="gallery" tabindex="0" aria-label="Gallery of paintings. Scroll the ribbon."><div id="runway"></div></main>
+  <div id="caption" aria-hidden="true"><b id="cap-title"></b><span id="cap-meta"></span></div>
+  <a id="brand" href="/">KHECH</a>
+  <button id="theme" type="button" aria-label="Switch theme"></button>
+</body>
+</html>

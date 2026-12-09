@@ -1,0 +1,23 @@
+/* Gallery 3D: the gallery ribbon with every work as a 3D box (photo face + real edges). Not published. */
+:root { color-scheme: light; --canvas: #fff; --ink: #373737; --muted: #8a8a8a; --edge-dark: #161616; --edge: 40px; }
+:root[data-theme="dark"] { color-scheme: dark; --canvas: #000; --ink: #fff; --muted: #8d8d8d; --edge-dark: #0b0b0b; }
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: var(--canvas); color: var(--ink); }
+body { font-family: "Roboto", Arial, sans-serif; transition: background-color 180ms ease, color 180ms ease; }
+#gallery { position: fixed; inset: 0; z-index: 1; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior: none; outline: none; touch-action: pan-x; }
+#gallery::-webkit-scrollbar { display: none; }
+#runway { height: 100%; }
+#stage { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+.work { position: absolute; left: 0; top: 0; transform-style: preserve-3d; will-change: transform; }
+.f { position: absolute; left: 0; top: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; background-size: 100% 100%; }
+.f i { position: absolute; inset: 0; background: #000; opacity: 0; }
+.back, .top, .bottom { background: var(--edge-dark); }
+#caption { position: fixed; left: 0; top: 0; z-index: 2; pointer-events: none; font-size: 15px; line-height: 1.3; white-space: nowrap; transition: opacity 160ms ease; }
+#caption b { display: block; font-weight: 700; }
+#caption span { color: var(--muted); }
+#brand { position: fixed; z-index: 2; left: max(var(--edge), env(safe-area-inset-left)); bottom: max(28px, env(safe-area-inset-bottom)); color: var(--ink); font-family: "Work Sans", "Roboto", sans-serif; font-size: 45px; font-weight: 900; line-height: 1; text-decoration: none; }
+#theme { position: fixed; z-index: 3; top: max(10px, env(safe-area-inset-top)); right: max(calc(var(--edge) - 22px), env(safe-area-inset-right)); width: 44px; height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+#theme::before { content: ""; position: absolute; left: 17px; top: 17px; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); }
+#theme:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
+@media (max-width: 768px), (max-height: 500px) { :root { --edge: 24px; } #brand { font-size: 27px; } }
+@media (prefers-reduced-motion: reduce) { body, #caption { transition: none; } }
