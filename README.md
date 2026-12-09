@@ -2,14 +2,15 @@
 
 Architecture, digital projects, design and paintings by Arseniy Khechinashvili.
 
-- https://khech.com/ — выбор Studio / Art Gallery
-- https://khech.com/studio/ — проекты
+- https://khech.com/ — проекты (Studio); галерея — плашка «Khech. art»
+- https://khech.com/studio/ — старый адрес, переадресует на главную
 - https://khech.com/gallery/ — галерея
 
 ## Структура
 
-- `index.html`, `styles/landing.css` — временная главная.
-- `studio/index.html` — страница с плашками проектов.
+- `index.html` — главная: страница с плашками проектов.
+- `studio/index.html` — переход со старого адреса на `/`.
+- `styles/landing.css` — стили прежней главной Studio/Gallery, сейчас не используются.
 - `projects/` — страницы проектов с сохранёнными прежними адресами.
 - `gallery/index.html` — галерея.
 - `scripts/khech-gallery.js`, `styles/khech-gallery.css` — взаимодействия и оформление галереи.
