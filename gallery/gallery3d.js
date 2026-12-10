@@ -3,9 +3,10 @@
 // The focused work (under the mouse, else the centre one) turns frontal and grows like in the live gallery.
 // Data: works3d.json from .agent/site-tools/build-gallery-3d.py; front photos are the site's gallery previews.
 (async () => {
-  // Sizes: the live gallery's S/M/L scale of a base long edge, 18 px gap (scripts/khech-gallery.js);
-  // on a computer screen M and L are larger, so the size difference reads clearly
-  const SIZE_SCALE = { S: .65, M: 1, L: 1.3 }, SIZE_SCALE_DESKTOP = { S: .65, M: 1.18, L: 1.65 }, GAP = 18;
+  // Sizes: the live gallery's S/M/L scale of a base long edge, 18 px gap (scripts/khech-gallery.js), with M × 1.1
+  // and L × 1.2 for a clearer step between the sizes; on a computer screen M and L are larger still
+  const SIZE_SCALE = { S: .65, M: 1.1, L: 1.56 }, SIZE_SCALE_DESKTOP = { S: .65, M: 1.298, L: 1.98 }, GAP = 18;
+  const DEPTH_BOOST = { L: 1.5 };   // depth stretch by size category (artistic, not measured)
   const FOCUS_MAX_H = 0.78;  // a focused work never grows taller than this share of the window
   const PERSP = 1.25;      // perspective distance, × long edge of an M work
   const EDGE_ANGLE = 80;   // turn at the screen edges, degrees
@@ -67,9 +68,10 @@
   const MODES = {
     // tilt: deg the ribbon rises to the right at the screen centre; radius: arc radius in screen widths (larger = flatter);
     // centreY: where it crosses the vertical centre line (share of the height); scale: work size; focusW: the focused
-    // work's max share of the screen width; turn: +1 works turn away from the centre, -1 toward it
-    desk: { tilt: 0, radius: 2.2, centreY: 0.5, scale: 1, focusW: Infinity, turn: -1 },
-    phone: { tilt: 34, radius: 2.4, centreY: 0.52, scale: 0.6, focusW: 0.5, turn: 1 },
+    // work's max share of the screen width; turn: +1 works turn away from the centre, -1 toward it;
+    // flat: share of the frontal zone (phone: a work starts turning soon after it leaves the focus)
+    desk: { tilt: 0, radius: 2.2, centreY: 0.5, scale: 1, focusW: Infinity, turn: -1, flat: 1 },
+    phone: { tilt: 34, radius: 2.4, centreY: 0.52, scale: 0.6, focusW: 0.65, turn: 1, flat: 2 / 3 },
   };
   let vw = 0, vh = 0, P = 1, arcMode = false, mode = MODES.desk, span = 0, arc = null;
   let rb = null;   // the ribbon; null when the filters leave no work
@@ -105,7 +107,8 @@
     for (const w of allWorks) {
       const long = baseEdge * (scales[w.size] ?? scales.M);
       w.W = long * Math.min(1, w.aspect); w.H = long / Math.max(1, w.aspect);
-      w.D = w.depthCm / w.cm[1] * w.H;   // measured depth, in proportion to the work's height
+      // measured depth, in proportion to the work's height; L works drawn deeper, or at their scale they look thin
+      w.D = w.depthCm / w.cm[1] * w.H * (DEPTH_BOOST[w.size] ?? 1);
       w.F = Math.max(1, Math.min(FOCUS, FOCUS_MAX_H * vh / w.H, mode.focusW * vw / w.W));   // focus scale, fitted to the window
     }
     if (rb) {
@@ -113,7 +116,7 @@
       for (const w of rb.works) { w.c = x + w.W / 2; x += w.W + GAP; }
       rb.cycle = x;
       // frontal zone wide enough that the centre work always changes inside it (keeps the packing continuous)
-      rb.plateau = Math.max(span * 0.12, (Math.max(...rb.works.map(w => w.W)) + GAP) * 0.55);
+      rb.plateau = Math.max(span * 0.12, (Math.max(...rb.works.map(w => w.W)) + GAP) * 0.55) * mode.flat;
       rb.ramp = Math.max(60, span / 2 - rb.plateau - 10);
     }
     for (const b of boxes) sizeBox(b);
@@ -478,6 +481,13 @@
   let viewerWork = null, viewerView = null, viewerAnimation = null, closingViewer = false, viewerSequence = 0;
   let controlAnimations = [], hasViewerHistory = false, viewerWheelTotal = 0, viewerTouch = null, suppressViewerClickUntil = 0;
   const viewsOf = w => (w.live.views?.length ? w.live.views : [{ id: w.id, image: w.front, preview: w.frontPreview || w.front, width: w.aspect * 1000, height: 1000 }]);
+  // One frame for every work: the main view's width is a share of the frame by size category (no category: M),
+  // and the frame is as tall as the tallest of them. Info and view thumbnails keep their places around it.
+  const VIEW_SCALE = { S: .6, M: .85, L: 1 };
+  const viewScale = w => VIEW_SCALE[w.live.sizeCategory] ?? VIEW_SCALE.M;
+  const ratioOf = v => v.width / v.height;
+  const frameTall = Math.max(...allWorks.map(w => viewScale(w) / ratioOf(viewsOf(w)[0])));
+  let infoKey = '', infoMax = null;
 
   // the work's on-screen front photo nearest the centre: where the viewer opens from and returns to
   function photoRect(w) {
@@ -497,8 +507,8 @@
     }
     return hit;
   }
-  function renderWorkInfo() {
-    const w = viewerWork, L = w.live, title = $('viewer-title'), t = websiteTitle(w);
+  function renderWorkInfo(w = viewerWork) {
+    const L = w.live, title = $('viewer-title'), t = websiteTitle(w);
     title.textContent = t; title.hidden = !t;
     $('viewer-series').textContent = L.series || '';
     const rows = [[L.year || w.year, L.location].filter(Boolean).join(' · '),
@@ -525,6 +535,27 @@
     $('buy-email').href = `mailto:${EMAIL}?subject=` + encodeURIComponent(subject);
     buyDialog.showModal();
   }
+  // the largest info block of any work, so the frame stays put from work to work
+  function infoExtent() {
+    const key = `${viewer.dataset.infoLayout} ${viewerInfo.style.maxWidth}`;
+    if (key !== infoKey) {
+      infoMax = { width: 0, height: 0 };
+      for (const w of allWorks) {
+        renderWorkInfo(w);
+        infoMax.width = Math.max(infoMax.width, viewerInfo.offsetWidth); infoMax.height = Math.max(infoMax.height, viewerInfo.offsetHeight);
+      }
+      renderWorkInfo(); infoKey = key;
+    }
+    return infoMax;
+  }
+  // the thumbnails' place is kept even for a work with one view
+  function navExtent() {
+    const empty = viewNav.hidden;
+    if (empty) { viewNav.style.visibility = 'hidden'; viewNav.hidden = false; }
+    const size = { width: viewNav.offsetWidth, height: viewNav.offsetHeight };
+    if (empty) { viewNav.hidden = true; viewNav.style.visibility = ''; }
+    return size;
+  }
   function fitViewerImage() {
     if (!viewerView) return;
     const width = viewer.clientWidth, height = viewer.clientHeight, portrait = height > width;
@@ -534,39 +565,38 @@
     const left = parseFloat(pad.paddingLeft), right = parseFloat(pad.paddingRight), top = parseFloat(pad.paddingTop), bottom = parseFloat(pad.paddingBottom);
     const aw = width - left - right, ah = height - top - bottom;
     viewerInfo.style.width = 'max-content'; viewerInfo.style.maxWidth = `${aw}px`;
-    const infoWidth = viewerInfo.offsetWidth, infoHeight = viewerInfo.offsetHeight;
     viewNav.style.maxHeight = `${ah}px`; viewNav.style.maxWidth = `${aw}px`;
-    const navWidth = viewNav.hidden ? 0 : viewNav.offsetWidth, navHeight = viewNav.hidden ? 0 : viewNav.offsetHeight;
-    const below = !viewNav.hidden && portrait ? navHeight + 24 : 0;
-    // thumbnails and info are placed around the main view and stay put while other views are shown
-    const anchorView = viewsOf(viewerWork)[0], anchorRatio = anchorView.width / anchorView.height, ratio = viewerView.width / viewerView.height;
-    let anchorWidth, anchorHeight, anchorLeft, anchorTop, iw, ih, il, it;
+    const info = infoExtent(), nav = navExtent(), infoHeight = viewerInfo.offsetHeight;
+    const phone = width <= 600, gapAbove = phone ? 16 : 32, gapBelow = phone ? 14 : 24;   // phone: tighter, for larger works
+    // the frame (fw × fh) holds the tallest work; this work's main view sits in its centre, other views as tall as it
+    let fw, fh, fl, ft;
     if (portrait) {
-      const above = infoHeight + 32;
-      anchorWidth = Math.min(aw, Math.max(1, ah - above - below) * anchorRatio); anchorHeight = anchorWidth / anchorRatio;
-      const compTop = top + Math.max(0, (ah - above - anchorHeight - below) / 2);
-      anchorLeft = left + (aw - anchorWidth) / 2; anchorTop = compTop + above;
-      iw = Math.min(aw, anchorHeight * ratio); ih = iw / ratio; il = left + (aw - iw) / 2; it = anchorTop + (anchorHeight - ih) / 2;
-      viewerInfo.style.left = `${left}px`; viewerInfo.style.top = `${compTop}px`;
+      const above = info.height + gapAbove, below = nav.height + gapBelow;
+      fw = Math.max(1, Math.min(aw, (ah - above - below) / frameTall)); fh = fw * frameTall;
+      const compTop = top + Math.max(0, (ah - above - fh - below) / 2);
+      fl = left + (aw - fw) / 2; ft = compTop + above;
     } else {
-      const leftControls = !viewNav.hidden ? navWidth + 56 : 0, rightControls = infoWidth + 44;
-      const reserved = 2 * Math.max(leftControls, rightControls);
-      anchorWidth = Math.min(Math.max(1, aw - reserved), Math.max(1, ah) * anchorRatio); anchorHeight = anchorWidth / anchorRatio;
-      anchorLeft = left + (aw - anchorWidth) / 2; anchorTop = top + Math.max(0, (ah - anchorHeight) / 2);
-      const infoLeft = anchorLeft + anchorWidth + 44;
-      const navRight = viewNav.hidden ? left : Math.max(left, anchorLeft - navWidth - 56) + navWidth + 56;
-      const center = left + aw / 2;
-      const maxWidth = Math.max(anchorWidth, 2 * Math.min(center - navRight, infoLeft - 44 - center));
-      iw = Math.min(maxWidth, Math.max(1, ah) * ratio); ih = iw / ratio; il = left + (aw - iw) / 2; it = top + Math.max(0, (ah - ih) / 2);
-      viewerInfo.style.left = `${infoLeft}px`;
-      viewerInfo.style.top = `${Math.max(top, Math.min(anchorTop + anchorHeight - infoHeight - 24, height - bottom - infoHeight))}px`;
+      const reserved = 2 * Math.max(nav.width + 56, info.width + 44);
+      fw = Math.max(1, Math.min(aw - reserved, ah / frameTall)); fh = fw * frameTall;
+      fl = left + (aw - fw) / 2; ft = top + Math.max(0, (ah - fh) / 2);
+      viewerInfo.style.left = `${fl + fw + 44}px`;
+      viewerInfo.style.top = `${Math.max(top, Math.min(ft + fh - infoHeight - 24, height - bottom - infoHeight))}px`;
     }
-    Object.assign(viewerImage.style, { width: `${iw}px`, height: `${ih}px`, left: `${il}px`, top: `${it}px` });
+    const mainWidth = fw * viewScale(viewerWork), mainHeight = mainWidth / ratioOf(viewsOf(viewerWork)[0]), ratio = ratioOf(viewerView);
+    let ih = mainHeight, iw = ih * ratio;
+    if (iw > (portrait ? aw : fw)) { iw = portrait ? aw : fw; ih = iw / ratio; }
+    if (portrait) {
+      // the info block sits on the main view: its left edge, and the gap a full-height work has above it
+      const infoLeft = fl + (fw - mainWidth) / 2;
+      viewerInfo.style.left = `${infoLeft}px`; viewerInfo.style.maxWidth = `${width - right - infoLeft}px`;
+      viewerInfo.style.top = `${ft + (fh - mainHeight) / 2 - gapAbove - viewerInfo.offsetHeight}px`;
+    }
+    Object.assign(viewerImage.style, { width: `${iw}px`, height: `${ih}px`, left: `${fl + (fw - iw) / 2}px`, top: `${ft + (fh - ih) / 2}px` });
     if (!viewNav.hidden) {
-      viewNav.style.left = portrait ? `${Math.max(left, Math.min(anchorLeft + anchorWidth / 2 - navWidth / 2, width - right - navWidth))}px`
-        : `${Math.max(left, anchorLeft - navWidth - 56)}px`;
-      viewNav.style.top = portrait ? `${anchorTop + anchorHeight + 24}px`
-        : `${Math.max(top, Math.min(anchorTop + (anchorHeight - navHeight) / 2, height - bottom - navHeight))}px`;
+      viewNav.style.left = portrait ? `${Math.max(left, Math.min(fl + fw / 2 - nav.width / 2, width - right - nav.width))}px`
+        : `${Math.max(left, fl - nav.width - 56)}px`;
+      viewNav.style.top = portrait ? `${ft + (fh + mainHeight) / 2 + gapBelow}px`   // just under the main view
+        : `${Math.max(top, Math.min(ft + (fh - nav.height) / 2, height - bottom - nav.height))}px`;
     }
   }
   function thumbnailTransform(t, f) {
@@ -574,7 +604,7 @@
   }
   function showViewerPhoto(view, animate = false) {
     const seq = ++viewerSequence;
-    viewerAnimation?.cancel(); viewerAnimation = null;
+    resetZoom(); viewerAnimation?.cancel(); viewerAnimation = null;
     viewerView = view; viewerImage.src = view.preview || view.image;
     viewerImage.alt = websiteTitle(viewerWork) || viewerWork.id;
     fitViewerImage();
@@ -631,6 +661,7 @@
   }
   async function dismissViewer() {
     if (!viewer.open || closingViewer) return;
+    if (zoomed()) resetZoom();   // only then: an opening animation still running is where the close starts
     closingViewer = true;
     const from = getComputedStyle(viewerImage).transform;
     viewerAnimation?.cancel();
@@ -661,6 +692,85 @@
     centreOn(viewerWork);
     renderWorkInfo(); renderViewThumbnails(); showViewerPhoto(viewsOf(viewerWork)[0]);
   }
+  // ---- zoom: pinch, double tap (one click with a mouse) and drag the photo; the wheel is idle while zoomed ----
+  const ZOOM = 2.5, ZOOM_MAX = 4;
+  let zoom = { s: 1, x: 0, y: 0 }, pointers = new Map(), pinch = null, pan = null, lastTap = null, lastPointer = '';
+  const zoomed = () => zoom.s > 1.01;
+  function applyZoom(animate = false) {
+    // an opening or view animation's fill would hold the transform over the zoom until the next drag
+    if (zoom.s !== 1) { viewerAnimation?.cancel(); viewerAnimation = null; }
+    viewerImage.style.transition = animate && !motion.matches ? 'transform 260ms cubic-bezier(.22,.7,.2,1)' : '';
+    viewerImage.style.transform = zoom.s === 1 ? '' : `translate(${zoom.x}px, ${zoom.y}px) scale(${zoom.s})`;
+    if (viewer.classList.contains('is-zoomed') !== zoomed()) { viewer.classList.toggle('is-zoomed', zoomed()); fadeViewerControls(!zoomed()); }
+  }
+  // keep a zoomed photo over the screen: a larger side covers it edge to edge, a smaller one stays inside
+  function clampZoom() {
+    zoom.s = Math.min(ZOOM_MAX, Math.max(1, zoom.s));
+    if (zoom.s === 1) { zoom.x = zoom.y = 0; return; }
+    const axis = (t, start, size, screen) => {
+      const c = start + size / 2, half = size * zoom.s / 2, a = screen - c - half, b = half - c;
+      return Math.min(Math.max(a, b), Math.max(Math.min(a, b), t));
+    };
+    zoom.x = axis(zoom.x, viewerImage.offsetLeft, viewerImage.offsetWidth, viewer.clientWidth);
+    zoom.y = axis(zoom.y, viewerImage.offsetTop, viewerImage.offsetHeight, viewer.clientHeight);
+  }
+  // scale to s, keeping the photo's point under (px, py) in place
+  function zoomAt(px, py, s, animate) {
+    const cx = viewerImage.offsetLeft + viewerImage.offsetWidth / 2, cy = viewerImage.offsetTop + viewerImage.offsetHeight / 2, k = s / zoom.s;
+    zoom = { s, x: px - cx - (px - cx - zoom.x) * k, y: py - cy - (py - cy - zoom.y) * k };
+    clampZoom(); applyZoom(animate);
+  }
+  function resetZoom(animate = false) {
+    pointers.clear(); pinch = pan = lastTap = null; viewer.classList.remove('is-panning');
+    zoom = { s: 1, x: 0, y: 0 }; applyZoom(animate);
+  }
+  const toggleZoom = (x, y) => (zoomed() ? resetZoom(true) : zoomAt(x, y, ZOOM, true));
+  const pinchOf = () => {
+    const [a, b] = [...pointers.values()];
+    return { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+  };
+  viewer.addEventListener('pointerdown', e => {
+    lastPointer = e.pointerType;
+    if (!viewer.open || closingViewer || e.target.closest('#viewer-views, #viewer-info, button')) return;
+    if (e.pointerType === 'mouse' && (e.button !== 0 || !zoomed())) return;
+    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, onPhoto: e.target === viewerImage, many: pointers.size > 0 });
+    viewerAnimation?.cancel(); viewerAnimation = null; viewerImage.style.transition = '';
+    try { e.target.setPointerCapture(e.pointerId); } catch {}   // on the target: a tap's click still lands on the photo
+    if (pointers.size === 2) { pan = null; const m = pinchOf(); pinch = { d: m.d, x: m.x, y: m.y, s0: zoom.s, x0: zoom.x, y0: zoom.y }; for (const p of pointers.values()) p.many = true; }
+    else if (pointers.size === 1 && zoomed()) { pan = { x: e.clientX - zoom.x, y: e.clientY - zoom.y }; viewer.classList.add('is-panning'); }
+  });
+  viewer.addEventListener('pointermove', e => {
+    const p = pointers.get(e.pointerId); if (!p) return;
+    p.x = e.clientX; p.y = e.clientY;
+    if (pinch && pointers.size >= 2) {
+      const now = pinchOf(), s = Math.min(ZOOM_MAX, Math.max(1, pinch.s0 * now.d / pinch.d));
+      const cx = viewerImage.offsetLeft + viewerImage.offsetWidth / 2, cy = viewerImage.offsetTop + viewerImage.offsetHeight / 2;
+      // the photo point under the fingers' first midpoint follows the midpoint
+      zoom = { s, x: now.x - cx - (pinch.x - cx - pinch.x0) * s / pinch.s0, y: now.y - cy - (pinch.y - cy - pinch.y0) * s / pinch.s0 };
+      clampZoom(); applyZoom();
+    } else if (pan) {
+      zoom.x = e.clientX - pan.x; zoom.y = e.clientY - pan.y; clampZoom(); applyZoom();
+    }
+  });
+  function pointerEnd(e) {
+    const p = pointers.get(e.pointerId); if (!p) return;
+    pointers.delete(e.pointerId);
+    const moved = Math.hypot(p.x - p.x0, p.y - p.y0) > 10;
+    if (moved || p.many) suppressViewerClickUntil = performance.now() + 400;
+    if (pointers.size < 2) pinch = null;
+    const rest = [...pointers.values()][0];
+    pan = rest && zoomed() ? { x: rest.x - zoom.x, y: rest.y - zoom.y } : null;
+    if (!pan) viewer.classList.remove('is-panning');
+    // a double tap on the photo (touch; a mouse zooms with one click)
+    if (e.type !== 'pointerup' || e.pointerType === 'mouse' || moved || p.many || !p.onPhoto) return;
+    const t = performance.now();
+    if (lastTap && t - lastTap.t < 320 && Math.hypot(p.x - lastTap.x, p.y - lastTap.y) < 40) {
+      lastTap = null; suppressViewerClickUntil = t + 400; toggleZoom(p.x, p.y);
+    } else lastTap = { t, x: p.x, y: p.y };
+  }
+  viewer.addEventListener('pointerup', pointerEnd);
+  viewer.addEventListener('pointercancel', pointerEnd);
+  viewer.addEventListener('gesturestart', e => e.preventDefault());   // Safari: no page zoom over the viewer
   gallery.addEventListener('click', e => {
     if (!downAt || Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) > 6) return;   // a drag, not a click
     const it = itemAt(e.clientX, e.clientY); if (it?.box) openWork(it);
@@ -677,10 +787,11 @@
     if (!next && !prev) return; e.preventDefault(); stepViewer(next ? 1 : -1);
   });
   viewer.addEventListener('touchstart', e => {
-    viewerTouch = e.touches.length === 1 && !e.target.closest('#viewer-views, #viewer-info, button') ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
+    viewerTouch = e.touches.length === 1 && !zoomed() && !e.target.closest('#viewer-views, #viewer-info, button') ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : null;
   }, { passive: true });
   viewer.addEventListener('touchmove', e => {
-    if (e.touches.length !== 1) viewerTouch = null; if (!viewerTouch) return;
+    if (e.touches.length > 1 || zoomed()) { viewerTouch = null; e.preventDefault(); return; }   // pinch and drag move the photo, not the page
+    if (!viewerTouch) return;
     const dx = e.touches[0].clientX - viewerTouch.x, dy = e.touches[0].clientY - viewerTouch.y;
     if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) e.preventDefault();
   }, { passive: false });
@@ -694,7 +805,7 @@
   viewer.addEventListener('touchcancel', () => { viewerTouch = null; }, { passive: true });
   viewer.addEventListener('wheel', e => {
     if (!viewer.open || closingViewer || e.ctrlKey || e.target.closest('#viewer-views')) return;
-    e.preventDefault();
+    e.preventDefault(); if (zoomed()) return;
     const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
     const unit = e.deltaMode === 1 ? 18 : e.deltaMode === 2 ? viewer.clientHeight : 1;
     if (Math.sign(d) !== Math.sign(viewerWheelTotal)) viewerWheelTotal = 0;
@@ -702,13 +813,16 @@
     if (Math.abs(viewerWheelTotal) < 40) return;
     stepViewer(Math.sign(viewerWheelTotal)); viewerWheelTotal = 0;
   }, { passive: false });
-  viewer.addEventListener('cancel', e => { e.preventDefault(); requestClose(); });
+  viewer.addEventListener('cancel', e => { e.preventDefault(); if (zoomed()) resetZoom(true); else requestClose(); });
   viewer.addEventListener('click', e => {
     if (performance.now() < suppressViewerClickUntil) { e.preventDefault(); return; }
-    if (!e.target.closest('#viewer-image, #viewer-info, button')) requestClose();
+    if (e.target === viewerImage && lastPointer === 'mouse') { toggleZoom(e.clientX, e.clientY); return; }   // a mouse zooms with one click
+    if (e.target.closest('#viewer-image, #viewer-info, button')) return;
+    if (zoomed()) resetZoom(true); else requestClose();
   });
   addEventListener('popstate', () => { hasViewerHistory = false; dismissViewer(); });
-  addEventListener('resize', () => { if (viewer.open) { viewerAnimation?.cancel(); viewerAnimation = null; fitViewerImage(); } });
+  addEventListener('resize', () => { if (viewer.open) { viewerAnimation?.cancel(); viewerAnimation = null; resetZoom(); fitViewerImage(); } });
+  document.fonts?.addEventListener('loadingdone', () => { infoKey = ''; if (viewer.open) fitViewerImage(); });
 
   // ---- start ----
   // (re)build the ribbon and place keepId (else the default first work) at the centre

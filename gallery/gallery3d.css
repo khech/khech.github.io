@@ -18,3 +18,42 @@
 body.arc-mode #gallery { overflow: hidden; touch-action: none; }
 /* no title/year on the arc: the full-size viewer shows them */
 body.arc-mode #ribbon-caption { display: none; }
+/* Viewer zoom: pinch, double tap (one click with a mouse), drag; the controls step aside while the photo is zoomed */
+#viewer { touch-action: none; }
+#viewer-views { touch-action: pan-x pan-y; }
+#viewer-image { cursor: zoom-in; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+#viewer.is-zoomed #viewer-image { cursor: grab; }
+#viewer.is-panning #viewer-image { cursor: grabbing; }
+#viewer.is-zoomed #viewer-info, #viewer.is-zoomed #viewer-views { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { #viewer.is-zoomed #viewer-info, #viewer.is-zoomed #viewer-views { visibility: hidden; } }
+/* Phone viewer: smaller info, thumbnails and side margins, so the works can be larger */
+@media (max-width: 600px) and (orientation: portrait) {
+  #viewer { padding-left: max(12px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right)); }
+  #viewer-info { font-size: 13px; }
+  #viewer[data-info-layout="top"] #viewer-title { font-size: 1.45em; }
+  #viewer-series, #viewer-meta { margin-top: 8px; }
+  #viewer-meta { gap: 2px; }
+  #viewer-meta .viewer-price { margin-top: 6px; }
+  #viewer[data-views-layout="bottom"] #viewer-views { height: calc(68px + var(--menu-dot)); gap: 14px; }
+  #viewer[data-views-layout="bottom"] .view-thumb { position: relative; flex-basis: 48px; width: 48px; height: 48px; }
+  /* the theme toggle's dot under the chosen view */
+  #viewer[data-views-layout="bottom"] .view-thumb[aria-pressed="true"]::after { content: ""; position: absolute; left: 50%; top: 56px; width: var(--menu-dot); height: var(--menu-dot); margin-left: calc(var(--menu-dot) / -2); border-radius: 50%; background: var(--ink); }
+}
+/* Thumbnails beside the work (landscape): all at full strength over the blurred ribbon; the theme toggle's dot left of the chosen view */
+#viewer[data-views-layout="side"] #viewer-views { width: calc(var(--view-thumb) + 24px); padding-left: 20px; }
+#viewer[data-views-layout="side"] .view-thumb { position: relative; opacity: 1; }
+#viewer[data-views-layout="side"] .view-thumb[aria-pressed="true"]::after { content: ""; position: absolute; left: calc(-6px - var(--menu-dot)); top: 50%; width: var(--menu-dot); height: var(--menu-dot); margin-top: calc(var(--menu-dot) / -2); border-radius: 50%; background: var(--ink); }
+/* Phone held upright: like on the computer, two columns: series, and to their right availability and sizes */
+@media (orientation: portrait) {
+  #filter-options { flex-direction: row; gap: 44px; }
+  #filter-options .series-options { margin-top: 0; }
+  #filter-options .size-options { order: 1; }
+}
+/* Phone: while a work is open, the brand, menu and theme dot fade out instead of blurring behind it, and fade back on close */
+@media (max-width: 768px), (pointer: coarse) {
+  #gallery-brand, #art-menu, #theme-toggle { transition: opacity 220ms ease; }
+  body:has(#viewer[open]:not(.is-closing)) :is(#gallery-brand, #art-menu, #theme-toggle) { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { #gallery-brand, #art-menu, #theme-toggle { transition: none; } }
+/* Phone turned sideways: a smaller caption over the ribbon */
+@media (max-height: 500px) { #ribbon-caption { font-size: 14px; } }
