@@ -61,7 +61,7 @@
   font: inherit;
   font-family: Roboto, sans-serif;
   font-weight: 400;
-  color: inherit;
+  color: #757575; /* невыбранные — тёмно-серые */
   background: none;
   border: 0;
   padding: 0;
@@ -73,13 +73,7 @@
 
 .filter-btn.active {
   font-weight: 700;
-}
-
-/* только для мыши: на тач-экранах hover «залипает» после касания */
-@media (hover: hover) {
-  .filter-btn:hover {
-    opacity: 0.7;
-  }
+  color: #373737; /* как основной текст */
 }
 
 .filter-btn:focus-visible {
