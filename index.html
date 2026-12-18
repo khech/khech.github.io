@@ -33,7 +33,7 @@
     href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@300;400;500;600;700&display=swap">
 
   <link rel="stylesheet" href="/styles/common.css?v=f2e7565d6d9a">
-  <link rel="stylesheet" href="/styles/main_page.css?v=3col2">
+  <link rel="stylesheet" href="/styles/main_page.css?v=filters5">
 
   <script type="application/ld+json">
   {
@@ -60,11 +60,6 @@
     <header class="page-header">
       <div class="page-header-title index-title">
         <h1>Arseniy Khech.</h1>
-        <h2 class="filter-line">
-          <span class="filter-btn" data-filter="architecture">Architecture</span> <span class="filter-btn"
-            data-filter="digital">Digital</span>
-          <span class="filter-btn" data-filter="design">Design</span>
-        </h2>
       </div>
 
       <nav class="page-header-nav">
@@ -74,7 +69,18 @@
       </nav>
     </header>
 
-    <h3 class="projects-heading">Selected Projects</h3>
+    <div class="works">
+
+    <!-- Фильтры: на широких экранах — вертикально в левом поле, закреплены при прокрутке;
+         на мобильном — строкой над плитками -->
+    <nav class="works-filters" aria-label="Filter projects">
+      <div class="works-filters-list">
+        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter-btn" data-filter="architecture" aria-pressed="false">Architecture</button>
+        <button type="button" class="filter-btn" data-filter="digital" aria-pressed="false">Digital</button>
+        <button type="button" class="filter-btn" data-filter="design" aria-pressed="false">Design</button>
+      </div>
+    </nav>
 
     <section class="gallery">
 
@@ -238,6 +244,8 @@
       </article>
 
     </section>
+    </div>
+    <!-- /works -->
 
     <footer class="page-footer">
       <div class="page-footer-brand">
@@ -254,7 +262,7 @@
     </footer>
   </div>
 
-  <script src="/scripts/main.js"></script>
+  <script src="/scripts/main.js?v=filters4"></script>
 
 </body>
 

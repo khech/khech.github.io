@@ -7,41 +7,92 @@
   line-height: 1;
 }
 
-.index-title h2 {
-  font-size: 45px;
-  margin-top: 5px;
+/* === Главная: поля, фильтры, сетка === */
+
+/* Боковое белое поле = N промежутков между плитками.
+   В левом поле стоят вертикальные фильтры. */
+#common_body.home-wide {
+  --side: calc(var(--tile-gap) * 3);
+  box-sizing: border-box;
+  max-width: 1920px; /* вместе с полями: на 4K страница не растягивается */
+  padding-left: var(--side);
+  padding-right: var(--side);
 }
 
-.filter-line .filter-btn {
+@media (min-width: 1280px) {
+  #common_body.home-wide {
+    --side: calc(var(--tile-gap) * 5);
+  }
+}
+
+.works {
+  position: relative;
+  margin-top: 100px;
+}
+
+/* Колонка фильтров занимает левое поле; по горизонтали список стоит по центру поля. */
+.works-filters {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--side) * -1);
+  width: var(--side);
+  display: flex;
+  justify-content: center;   /* колонка текста по центру поля */
+}
+
+/* Список закреплён на экране (fixed). По вертикали — по середине видимой части
+   блока плиток (--filters-center считает main.js при прокрутке).
+   По горизонтали left не задан — остаётся по центру поля. */
+.works-filters-list {
+  position: fixed;
+  top: var(--filters-center, 50vh);
+  display: flex;
+  justify-content: center;
+  /* текст снизу вверх: All внизу */
+  writing-mode: vertical-rl;
+  transform: translateY(-50%) rotate(180deg);
+  gap: 0.45em;
+  font-size: 27px; /* как у прежнего заголовка Selected Projects */
+  line-height: 1;
+}
+
+.filter-btn {
+  font: inherit;
+  font-family: Roboto, sans-serif;
+  font-weight: 400;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
   cursor: pointer;
-  text-decoration: none;
+  white-space: nowrap;
   -webkit-tap-highlight-color: transparent;
 }
 
-.filter-line .filter-btn.active {
-  text-decoration: underline;
-  text-underline-offset: 6px;
-  text-decoration-thickness: 4px;
-  font-weight: 400;
+.filter-btn.active {
+  font-weight: 700;
 }
 
-.projects-heading {
-  font-weight: 600;
-  margin-top: 70px;
+/* только для мыши: на тач-экранах hover «залипает» после касания */
+@media (hover: hover) {
+  .filter-btn:hover {
+    opacity: 0.7;
+  }
 }
 
-/* Главная шире остальных страниц, чтобы на больших экранах влезали 3 колонки */
-#common_body.home-wide {
-  max-width: 1920px;
+.filter-btn:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
 }
 
-/* 2 колонки; с 1740px окна — 3 (каждая плитка тогда ~540–620px) */
+/* 2 колонки; с 1740px окна — 3 */
 .gallery {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   column-gap: var(--tile-gap);
   row-gap: var(--tile-gap);
-  margin-top: var(--tile-gap);
 }
 
 .titles {
@@ -111,15 +162,29 @@
     margin: 0 0 4px 0;
   }
 
-  .index-title h2 {
-    font-size: clamp(18px, 6vw, 30px);
-    line-height: 1.2;
-    margin: 0 0 20px 0;
+  /* Мобильный: без боковых полей, фильтры обычной строкой над плитками */
+  #common_body.home-wide {
+    --side: var(--tile-gap);
   }
 
-  .filter-line .filter-btn.active {
-    text-underline-offset: 4px;
-    text-decoration-thickness: 2px;
+  .works {
+    margin-top: 40px;
+  }
+
+  .works-filters {
+    position: static;
+    display: block;
+    width: auto;
+    margin-bottom: var(--tile-gap);
+  }
+
+  .works-filters-list {
+    position: static;
+    writing-mode: horizontal-tb;
+    transform: none;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    font-size: clamp(16px, 5.6vw, 27px); /* в одну строку на узком телефоне */
   }
 
   .social {

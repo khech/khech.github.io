@@ -1,58 +1,70 @@
 // ============================
 // Script - Gallery Filters
 // ============================
+// Выбран всегда ровно один фильтр (жирный). По умолчанию — All.
 (function () {
-  // Элементы фильтров (span внутри h2)
-  const filterButtons = document.querySelectorAll(".filter-line .filter-btn");
+  const filterButtons = document.querySelectorAll(".works-filters .filter-btn");
+  const projects = document.querySelectorAll(".gallery .titles");
 
-  // Все проекты
-  const projects = document.querySelectorAll(
-    ".gallery .titles, .gallery article.titles"
-  );
+  function select(button) {
+    const filter = button.dataset.filter.toLowerCase();
 
-  function getActiveFilters() {
-    // Собираем только активные фильтры
-    return Array.from(filterButtons)
-      .filter((btn) => btn.classList.contains("active"))
-      .map((btn) => btn.dataset.filter.toLowerCase());
-  }
-
-  function applyFilters() {
-    const activeFilters = getActiveFilters();
+    filterButtons.forEach((btn) => {
+      const on = btn === button;
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
 
     projects.forEach((project) => {
-      const raw = project.dataset.tags || "";
-      const projectTags = raw
+      const tags = (project.dataset.tags || "")
         .split(",")
-        .map((t) => t.trim().toLowerCase())
-        .filter(Boolean);
-
-      // Если ни одного фильтра не выбрано → показываем всё
-      if (activeFilters.length === 0) {
-        project.style.display = "";
-        return;
-      }
-
-      // OR-логика: если хоть один совпадает — показываем
-      const match = activeFilters.some((tag) => projectTags.includes(tag));
-
-      project.style.display = match ? "" : "none";
+        .map((t) => t.trim().toLowerCase());
+      const show = filter === "all" || tags.includes(filter);
+      project.style.display = show ? "" : "none";
     });
   }
 
-  function onFilterClick(button) {
-    // Переключаем активность
-    button.classList.toggle("active");
-    applyFilters();
-  }
-
-  // Навешиваем клики
   filterButtons.forEach((button) => {
-    button.addEventListener("click", () => onFilterClick(button));
+    button.addEventListener("click", () => {
+      select(button);
+      schedule(); // высота блока плиток изменилась
+    });
   });
 
-  // Старт — показать всё
-  applyFilters();
+  // Закреплённое меню фильтров (широкие экраны) стоит по середине той части
+  // блока плиток, что сейчас видна на экране:
+  //   1) виден верх плиток  — середина между верхом плиток и низом окна;
+  //   2) не виден ни верх, ни низ — середина окна;
+  //   3) виден низ плиток   — середина между верхом окна и низом плиток.
+  const works = document.querySelector(".works");
+  const list = document.querySelector(".works-filters-list");
+  let frame = 0;
+
+  function placeFilters() {
+    frame = 0;
+    if (!works || !list) return;
+    const vh = window.innerHeight;
+    const r = works.getBoundingClientRect();
+    const top = Math.max(r.top, 0);
+    const bottom = Math.min(r.bottom, vh);
+    let center = (top + bottom) / 2;
+
+    // меню не уходит за край окна, когда видна лишь узкая полоска плиток
+    const half = list.offsetHeight / 2;
+    const gap = 30;
+    center = Math.min(Math.max(center, half + gap), vh - half - gap);
+
+    document.documentElement.style.setProperty("--filters-center", center + "px");
+  }
+
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(placeFilters);
+  }
+
+  placeFilters();
+  window.addEventListener("scroll", schedule, { passive: true });
+  window.addEventListener("resize", schedule);
+  window.addEventListener("load", schedule); // после загрузки шрифтов и картинок
 })();
 
 // ===========================
