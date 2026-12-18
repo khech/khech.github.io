@@ -30,6 +30,12 @@
   margin-top: 70px;
 }
 
+/* Главная шире остальных страниц, чтобы на больших экранах влезали 3 колонки */
+#common_body.home-wide {
+  max-width: 1920px;
+}
+
+/* 2 колонки; с 1740px окна — 3 (каждая плитка тогда ~540–620px) */
 .gallery {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -85,6 +91,12 @@
 
 .titles.touch-hover > a > .name_block {
   display: inline-block;
+}
+
+@media (min-width: 1740px) {
+  .gallery {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .archive-link-section {
