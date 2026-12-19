@@ -62,11 +62,30 @@
         });
 
         sheet.appendChild(body);
+        align();
       })
       .catch(function () {
         sheet.innerHTML = '<p style="padding:120px 60px">Could not load contacts.</p>';
       });
   }
+
+  // «‹ Projects» в панели — на той же высоте, что «Contacts ›» в шапке главной
+  // (позиция ссылки при прокрутке в самый верх; на любой высоте экрана)
+  function align() {
+    if (!sheet) return;
+    var body = sheet.querySelector(".contacts-sheet-body");
+    var back = body && body.querySelector('a[href="/"]');
+    var link = page.querySelector('.page-header-nav a[href="/contacts.html"]');
+    if (!back || !link) return;
+    var target = link.getBoundingClientRect().top + window.scrollY;
+    body.style.paddingTop = "0px";
+    var offset = back.getBoundingClientRect().top - body.getBoundingClientRect().top;
+    body.style.paddingTop = Math.max(0, target - offset) + "px";
+  }
+
+  window.addEventListener("resize", function () {
+    if (isOpen()) align();
+  });
 
   function isOpen() { return root.classList.contains("contacts-open"); }
 
@@ -80,6 +99,7 @@
       });
     }
     root.classList.add("contacts-open");
+    align();
     // шаг истории помечаем, чтобы при закрытии вернуться на него назад
     if (location.hash !== "#contacts") history.pushState({ contactsPushed: true }, "", "#contacts");
   }

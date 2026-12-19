@@ -35,7 +35,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   <!-- Styles -->
-  <link rel="stylesheet" href="/styles/common.css">
+  <link rel="stylesheet" href="/styles/common.css?v=hover1">
   <link rel="stylesheet" href="/styles/top_project.css">
 
   <!-- Counter -->
@@ -71,7 +71,9 @@
       </div>
       <nav class="page-header-nav">
         <h4>
-          <a href="/" class="nav-link-main">Main</a>
+          <!-- Next: следующий проект в порядке плиток на главной (index.html) -->
+          <a href="/" class="nav-link-main nav-link-home">Main</a>
+          <a href="/projects/NEXT-PROJECT.html" class="nav-link-main nav-arrow-next">Next</a>
         </h4>
       </nav>
     </header>
@@ -146,7 +148,8 @@
 
       <nav class="page-footer-nav">
         <h4>
-          <a href="/projects/0-project-template.html" class="nav-link-main">Next</a>
+          <a href="/" class="nav-link-main nav-link-home">Main</a>
+          <a href="/projects/NEXT-PROJECT.html" class="nav-link-main nav-arrow-next">Next</a>
         </h4>
       </nav>
     </footer>
@@ -154,6 +157,8 @@
   </div>
 
   <script src="/scripts/common.js"></script>
+  <!-- свайп к следующему проекту на телефоне, см. scripts/project-swipe.js -->
+  <script src="/scripts/project-swipe.js?v=2"></script>
 
 </body>
 

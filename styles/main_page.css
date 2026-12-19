@@ -71,6 +71,12 @@
   -webkit-tap-highlight-color: transparent;
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .works-filters .filter-btn:hover {
+    color: #000;
+  }
+}
+
 .filter-btn.active {
   font-weight: 700;
   color: #373737; /* как основной текст */
@@ -180,7 +186,6 @@
     transform: translateX(100%);
     visibility: hidden;
     transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s linear 0.5s;
-    box-shadow: -1px 0 0 rgba(0, 0, 0, 0.06);
   }
 
   html.contacts-open .contacts-sheet {

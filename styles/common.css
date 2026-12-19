@@ -91,6 +91,14 @@ a {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* Наведение мышью: ссылка становится чисто чёрной (обычный текст #373737).
+   Только для устройств с мышью — на телефоне «залипшего» наведения нет. */
+@media (hover: hover) and (pointer: fine) {
+  a:hover {
+    color: #000;
+  }
+}
+
 a:active {
   opacity: 0.6;
 }
@@ -107,7 +115,7 @@ a:active {
   padding-right: var(--tile-gap);
 }
 
-/* Навигационные ссылки со стрелкой: «Contacts ›», «Next project ›», «‹ Projects».
+/* Навигационные ссылки со стрелкой: «Contacts ›», «Next ›», «‹ Projects».
    Без подчёркивания. Картинка служит маской, цвет берётся из цвета текста. */
 .nav-arrow-next,
 .nav-arrow-prev {
@@ -165,6 +173,12 @@ a:active {
 /* Единый стиль навигационных слов в шапке (Main, Contacts, Menu и т.п.) */
 .nav-link-main {
   font-weight: 400;
+}
+
+/* «Main» слева от «Next ›» на страницах проектов */
+.nav-link-home {
+  text-decoration: none;
+  margin-right: 1.2em;
 }
 
 /* Общий контейнер контента секции (Archive, Contacts и др.) */
