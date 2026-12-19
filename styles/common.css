@@ -107,6 +107,34 @@ a:active {
   padding-right: var(--tile-gap);
 }
 
+/* Навигационные ссылки со стрелкой: «Contacts ›», «Next project ›», «‹ Projects».
+   Без подчёркивания. Картинка служит маской, цвет берётся из цвета текста. */
+.nav-arrow-next,
+.nav-arrow-prev {
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav-arrow-next::after,
+.nav-arrow-prev::before {
+  content: "";
+  display: inline-block;
+  width: 0.34em;
+  height: 0.58em;
+  background-color: currentColor;
+  -webkit-mask: url("/images/markup/arrow.png") center / contain no-repeat;
+  mask: url("/images/markup/arrow.png") center / contain no-repeat;
+}
+
+.nav-arrow-next::after {
+  margin-left: 0.3em;
+}
+
+.nav-arrow-prev::before {
+  margin-right: 0.3em;
+  transform: scaleX(-1);
+}
+
 /* === Unified page header (Contacts, Projects, etc.) === */
 .page-header {
   width: 100%;
@@ -136,7 +164,7 @@ a:active {
 
 /* Единый стиль навигационных слов в шапке (Main, Contacts, Menu и т.п.) */
 .nav-link-main {
-  font-weight: 600;
+  font-weight: 400;
 }
 
 /* Общий контейнер контента секции (Archive, Contacts и др.) */

@@ -149,6 +149,97 @@
   margin-bottom: 30px;
 }
 
+/* === Контакты на широких экранах: страница уезжает влево на треть экрана,
+   справа выезжает панель контактов (scripts/contacts-sheet.js) === */
+@media (min-width: 769px) {
+  /* ширина панели: треть экрана, но не уже 380px */
+  :root {
+    --sheet-w: max(33.333vw, 380px);
+  }
+
+  /* сдвиг через left, а не transform: transform сломал бы закреплённые фильтры */
+  #common_body.home-wide {
+    left: 0;
+    transition: left 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  html.contacts-open #common_body.home-wide {
+    left: calc(var(--sheet-w) * -1);
+  }
+
+  .contacts-sheet {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: var(--sheet-w);
+    z-index: 100;
+    background: #fff;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s linear 0.5s;
+    box-shadow: -1px 0 0 rgba(0, 0, 0, 0.06);
+  }
+
+  html.contacts-open .contacts-sheet {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0s;
+  }
+
+  /* содержимое панели: «‹ Projects» на уровне ссылки Contacts главной, ниже заголовок */
+  .contacts-sheet-body {
+    padding: 120px var(--tile-gap) 60px calc(var(--tile-gap) * 2);
+  }
+
+  .contacts-sheet-body .page-header {
+    margin-top: 0;
+    flex-direction: column;
+    gap: 50px;
+  }
+
+  .contacts-sheet-body .page-header-nav {
+    order: 0;
+  }
+
+  .contacts-sheet-body .page-header-title {
+    order: 1;
+  }
+
+  /* клик по видимой части главной закрывает контакты */
+  .contacts-catcher {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: calc(100vw - var(--sheet-w));
+    z-index: 99;
+    display: none;
+  }
+
+  html.contacts-open .contacts-catcher {
+    display: block;
+  }
+
+  /* «Contacts ›» прячется, пока контакты открыты */
+  #common_body.home-wide a[href="/contacts.html"] {
+    transition: opacity 0.25s ease;
+  }
+
+  html.contacts-open #common_body.home-wide a[href="/contacts.html"] {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+/* без анимации при открытии сразу по адресу /#contacts */
+html.contacts-instant #common_body.home-wide,
+html.contacts-instant .contacts-sheet {
+  transition: none !important;
+}
+
 @media (max-width: 768px) {
   .index-title h1 {
     font-size: 46px;
