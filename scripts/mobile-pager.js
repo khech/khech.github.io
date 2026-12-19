@@ -1,9 +1,17 @@
 // ============================================================
-// Свайп между «Проекты» и «Contacts» на телефоне.
-// Только для экранов до 768px. Главная превращается в две панели рядом,
-// экран едет за пальцем (родная прокрутка + scroll-snap).
+// Свайп между «Проекты» и «Contacts» на телефоне (экраны до 768px).
+//
+// Главная прокручивается как обычная страница — это важно для Safari:
+// только при прокрутке самой страницы он сворачивает панели браузера
+// в «островок» и показывает контент на весь экран. Поэтому никаких
+// вложенных прокручиваемых блоков на всю высоту.
+//
+// Контакты — слой поверх страницы, справа за краем экрана. Палец влево —
+// слой выезжает вслед за пальцем, главная уходит влево; палец вправо на
+// контактах — обратно. Отпустил дальше четверти экрана или быстрым
+// движением — переключилось, иначе вернулось.
 // Контакты берутся из /contacts.html, чтобы не дублировать их.
-// Адрес: /#contacts, когда открыта панель контактов.
+// Адрес: /#contacts, пока открыты контакты.
 // ============================================================
 (function () {
   "use strict";
@@ -13,52 +21,86 @@
   var works = document.getElementById("common_body");
   if (!works) return;
 
+  var EDGE = 24;            // от краёв экрана жест не перехватываем (системный «назад»)
+  var LOCK = 8;             // через сколько px решаем: вертикально или горизонтально
+  var COMMIT_SHARE = 0.25;  // доля ширины экрана для переключения
+  var COMMIT_SPEED = 0.4;   // px/мс — быстрое смахивание переключает и раньше
+  var DURATION = 300;
+
   // ---------- Стили ----------
   var css = document.createElement("style");
   css.textContent = [
-    "html.m-pager-on, html.m-pager-on body { height:100%; overflow:hidden; }",
-    ".m-pager { position:fixed; inset:0; display:flex; overflow-x:auto; overflow-y:hidden;",
-    "  scroll-snap-type:x mandatory; overscroll-behavior-x:contain; scrollbar-width:none; }",
-    ".m-pager::-webkit-scrollbar { display:none; }",
-    ".m-panel { flex:0 0 100%; width:100%; height:100%; overflow-y:auto; overflow-x:hidden;",
-    "  scroll-snap-align:start; scroll-snap-stop:always; overscroll-behavior-y:contain;",
-    "  -webkit-overflow-scrolling:touch; }",
-    // подсказка при первом заходе: экран чуть «подглядывает» на контакты
-    "@keyframes m-peek { 0%,100% { transform:translateX(0) } 45%,60% { transform:translateX(-56px) } }",
-    ".m-pager.m-peek .m-panel { animation:m-peek 1.1s ease-in-out 1; }",
+    ".m-contacts { position:fixed; top:0; left:0; right:0; bottom:0; z-index:100; background:#fff;",
+    "  overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch;",
+    "  transform:translateX(100%); visibility:hidden; }",
+    ".m-contacts.m-active { visibility:visible; }",
+    ".m-anim { transition:transform " + DURATION + "ms cubic-bezier(0.2, 0.7, 0.2, 1); }",
     // ссылка Projects на панели контактов — у левого края
-    ".m-panel-contacts .page-header-nav { align-self:flex-start; }",
+    ".m-contacts .page-header-nav { align-self:flex-start; }",
     ".m-copy-note { margin-left:10px; font-size:16px; font-weight:400; color:#757575; }",
   ].join("\n");
   document.head.appendChild(css);
 
-  // ---------- Панели ----------
-  var pager = document.createElement("div");
-  pager.className = "m-pager";
-  var panelWorks = document.createElement("div");
-  panelWorks.className = "m-panel";
-  var panelContacts = document.createElement("div");
-  panelContacts.className = "m-panel m-panel-contacts";
-  panelContacts.setAttribute("aria-label", "Contacts");
+  // ---------- Слой контактов ----------
+  var sheet = document.createElement("div");
+  sheet.className = "m-contacts";
+  sheet.setAttribute("aria-label", "Contacts");
+  document.body.appendChild(sheet);
 
-  works.parentNode.insertBefore(pager, works);
-  panelWorks.appendChild(works);
-  pager.appendChild(panelWorks);
-  pager.appendChild(panelContacts);
-  document.documentElement.classList.add("m-pager-on");
+  var open = false;
 
-  function goTo(index, smooth) {
-    pager.scrollTo({ left: index * pager.clientWidth, behavior: smooth ? "smooth" : "auto" });
-  }
-  function currentIndex() {
-    return Math.round(pager.scrollLeft / pager.clientWidth);
+  function width() { return window.innerWidth; }
+
+  // x — сдвиг главной: 0 (проекты) … -ширина (контакты)
+  function place(x, animate) {
+    var w = width();
+    works.classList.toggle("m-anim", !!animate);
+    sheet.classList.toggle("m-anim", !!animate);
+    sheet.classList.add("m-active");
+    works.style.transform = x ? "translateX(" + x + "px)" : "";
+    sheet.style.transform = "translateX(" + (w + x) + "px)";
   }
 
-  // Ссылки Contacts на главной — листают, а не открывают новую страницу
+  function settle(toOpen, animate) {
+    open = toOpen;
+    place(toOpen ? -width() : 0, animate);
+    clearTimeout(settle.t);
+    settle.t = setTimeout(function () {
+      works.classList.remove("m-anim");
+      sheet.classList.remove("m-anim");
+      if (!open) {
+        sheet.classList.remove("m-active");
+        works.style.transform = "";
+      }
+    }, animate ? DURATION + 20 : 0);
+  }
+
+  function show(animate) {
+    if (!open && location.hash !== "#contacts") history.pushState({ mContacts: true }, "", "#contacts");
+    settle(true, animate);
+  }
+
+  function hide(animate) {
+    if (open && location.hash === "#contacts") {
+      if (history.state && history.state.mContacts) { history.back(); return; }  // popstate закроет
+      history.replaceState(null, "", location.pathname + location.search);
+    }
+    settle(false, animate);
+  }
+
+  window.addEventListener("popstate", function () {
+    settle(location.hash === "#contacts", true);
+  });
+
+  window.addEventListener("resize", function () {
+    if (open) place(-width(), false);
+  });
+
+  // Ссылки Contacts на главной — открывают слой, а не новую страницу
   works.querySelectorAll('a[href="/contacts.html"]').forEach(function (a) {
     a.addEventListener("click", function (e) {
       e.preventDefault();
-      goTo(1, true);
+      show(true);
     });
   });
 
@@ -71,15 +113,15 @@
       if (!body) return;
       body.querySelectorAll("script").forEach(function (s) { s.remove(); });
       // id common_body оставляем: на нём висят отступы страницы в common.css
-      panelContacts.appendChild(body);
+      sheet.appendChild(body);
 
-      // «Main» на панели контактов — листает обратно
+      // «Main» на контактах — «‹ Projects», листает обратно
       body.querySelectorAll('a[href="/"], a[href="/studio/"]').forEach(function (a) {
         a.textContent = "Projects";
         a.classList.add("nav-arrow-prev");
         a.addEventListener("click", function (e) {
           e.preventDefault();
-          goTo(0, true);
+          hide(true);
         });
       });
 
@@ -100,43 +142,63 @@
       });
     })
     .catch(function () {
-      panelContacts.innerHTML = '<p style="padding:30px 15px">Could not load contacts.</p>';
+      sheet.innerHTML = '<p style="padding:30px 15px">Could not load contacts.</p>';
     });
 
-  // ---------- Адрес #contacts и кнопка «назад» ----------
-  var scrollTimer = 0;
-  pager.addEventListener("scroll", function () {
-    clearTimeout(scrollTimer);
-    scrollTimer = setTimeout(function () {
-      var onContacts = currentIndex() === 1;
-      var want = onContacts ? "#contacts" : "";
-      if (location.hash !== want) {
-        if (onContacts) history.pushState(null, "", "#contacts");
-        else history.pushState(null, "", location.pathname + location.search);
-      }
-    }, 150);
+  // ---------- Жест ----------
+  var startX = 0, startY = 0, startT = 0, dx = 0;
+  var state = "idle";       // idle | pending | swiping | scrolling
+
+  document.addEventListener("touchstart", function (e) {
+    if (e.touches.length !== 1) { state = "idle"; return; }
+    if (window.visualViewport && window.visualViewport.scale > 1.01) { state = "idle"; return; }
+    var t = e.touches[0];
+    if (t.clientX < EDGE || t.clientX > width() - EDGE) { state = "idle"; return; }
+    startX = t.clientX; startY = t.clientY; startT = Date.now(); dx = 0;
+    state = "pending";
   }, { passive: true });
 
-  window.addEventListener("popstate", function () {
-    goTo(location.hash === "#contacts" ? 1 : 0, true);
-  });
+  document.addEventListener("touchmove", function (e) {
+    if (state === "idle" || state === "scrolling") return;
+    var t = e.touches[0];
+    var mx = t.clientX - startX, my = t.clientY - startY;
+    if (state === "pending") {
+      if (Math.abs(mx) < LOCK && Math.abs(my) < LOCK) return;
+      var horizontal = Math.abs(mx) > Math.abs(my);
+      var rightWay = open ? mx > 0 : mx < 0;
+      if (!horizontal || !rightWay) { state = "scrolling"; return; }
+      state = "swiping";
+      clearTimeout(settle.t);
+    }
+    e.preventDefault();
+    var w = width();
+    dx = open ? Math.min(Math.max(mx, 0), w) : Math.max(Math.min(mx, 0), -w);
+    place((open ? -w : 0) + dx, false);
+  }, { passive: false });
 
-  // поворот экрана / смена ширины — остаёмся на той же панели
-  var lastIndex = 0;
-  pager.addEventListener("scroll", function () { lastIndex = currentIndex(); }, { passive: true });
-  window.addEventListener("resize", function () { goTo(lastIndex, false); });
+  function release() {
+    if (state !== "swiping") { state = "idle"; return; }
+    state = "idle";
+    var speed = Math.abs(dx) / Math.max(Date.now() - startT, 1);
+    var commit = Math.abs(dx) > width() * COMMIT_SHARE || (speed > COMMIT_SPEED && Math.abs(dx) > 30);
+    if (commit) { open ? hide(true) : show(true); }
+    else settle(open, true);
+  }
+  document.addEventListener("touchend", release);
+  document.addEventListener("touchcancel", release);
 
   // ---------- Старт ----------
   if (location.hash === "#contacts") {
-    goTo(1, false);
-    lastIndex = 1;
+    settle(true, false);
   } else {
+    // подсказка при первом заходе: экран чуть «подглядывает» на контакты
     var seen = false;
     try { seen = localStorage.getItem("khech-pager-peek") === "1"; } catch (e) {}
     if (!seen) {
       setTimeout(function () {
-        pager.classList.add("m-peek");
-        setTimeout(function () { pager.classList.remove("m-peek"); }, 1200);
+        if (open) return;
+        place(-56, true);
+        setTimeout(function () { if (!open) settle(false, true); }, 500);
       }, 900);
       try { localStorage.setItem("khech-pager-peek", "1"); } catch (e) {}
     }
